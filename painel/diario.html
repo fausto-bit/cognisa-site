@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário da Travessia — Painel Cognisa</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.jpg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Direção: identidade Cognisa. Teal #1F3B36, dourado #B8915A, marfim #F4F1EA; Cormorant Garamond nos títulos e DM Sans no corpo.
+   Layout: faixa teal com contagem regressiva, abas, e a rota dos 8 livros como linha de marcos. */
+:root{
+  --bg:#F4F1EA; --surface:#FBF9F5; --surface-2:#EFEBE1; --ink:#1B2D29; --muted:#5F6F69; --line:#DAD3C3;
+  --navy:#1F3B36; --brand:#1F3B36; --on-brand:#F4F1EA; --gold:#B8915A; --signal:#8A6A35; --signal-soft:#EFE5D0;
+  --ok:#3F7A57; --p1:#2E6B5E; --p2:#5E7C3B; --p3:#9A7440;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1916; --surface:#14241F; --surface-2:#101E1A; --ink:#EEE9DC; --muted:#9BAEA6; --line:#25403A;
+    --brand:#8FC4B0; --on-brand:#0D1916; --gold:#C9A56C; --signal:#D4B27C; --signal-soft:#2B2517;
+    --ok:#6FCF9B; --p1:#86BDAA; --p2:#A3C26F; --p3:#D4B27C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1916; --surface:#14241F; --surface-2:#101E1A; --ink:#EEE9DC; --muted:#9BAEA6; --line:#25403A;
+  --brand:#8FC4B0; --on-brand:#0D1916; --gold:#C9A56C; --signal:#D4B27C; --signal-soft:#2B2517;
+  --ok:#6FCF9B; --p1:#86BDAA; --p2:#A3C26F; --p3:#D4B27C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:500 11px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* faixa superior */
+.top{background:var(--navy);color:#F4F1EA;border-bottom:3px solid var(--gold)}
+.top-in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{flex:none}
+.top .eyebrow{color:#B9C9C1}
+.brand h1{font:600 38px/1.05 var(--serif);letter-spacing:.005em;text-wrap:balance}
+.count{display:flex;flex-direction:column;gap:6px}
+.cd{display:flex;gap:18px;align-items:baseline}
+.cd div{display:flex;align-items:baseline;gap:4px}
+.cd b{font:600 30px/1 var(--mono);font-variant-numeric:tabular-nums}
+.cd i{font:normal 500 11px var(--mono);color:#B9C9C1;text-transform:uppercase;letter-spacing:.08em}
+.cd .live{font:600 16px var(--sans);color:#E3C898}
+
+/* abas */
+.tabs{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.tabs-in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:0;scrollbar-width:none}
+.tab{flex:none;display:flex;gap:8px;align-items:center;padding:10px 14px;border:0;background:none;color:var(--muted);border-bottom:3px solid transparent;font-weight:500;text-decoration:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{color:var(--brand);border-bottom-color:var(--gold)}
+.tab .badge{font:500 11px var(--mono);background:var(--surface-2);border:1px solid var(--line);padding:1px 7px;border-radius:99px;color:var(--muted)}
+.tabs-in .sp{flex:1}
+.sync{flex:none;align-self:center;font:500 11px var(--mono);color:var(--muted);padding:0 10px;white-space:nowrap}
+.tool{flex:none;align-self:center;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+.tool:hover{color:var(--ink);border-color:var(--muted)}
+
+main{padding:24px 0 64px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h2{font:600 25px/1.2 var(--serif);text-wrap:balance}
+.card-head{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.card-head p{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:20px}
+.g-sum{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.g-sum{grid-template-columns:300px minmax(0,1fr)}.g-two{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+
+/* resumo */
+.ring-card{display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font:600 26px var(--mono)}
+.ring-card p{font-size:13px;color:var(--muted)}
+.ring-card strong{display:block;font:600 22px var(--serif);color:var(--ink);margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:2px;justify-content:space-between}
+.stat b{font:600 30px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.stat b small{font-size:15px;color:var(--muted);font-weight:500}
+.stat span{font-size:13px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:9px;transition:width .35s}
+
+/* próximo passo */
+.next{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;background:var(--signal-soft);border:1px solid color-mix(in srgb,var(--signal) 40%,transparent);border-radius:14px;padding:16px 20px}
+.next .eyebrow{color:var(--signal)}
+.next h3{font:600 23px/1.25 var(--serif)}
+.next .col{flex:1 1 260px;display:flex;flex-direction:column;gap:3px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:9px;font-weight:500;font-size:13px}
+.btn:hover{border-color:var(--muted)}
+.btn.pri{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn.sm{padding:4px 10px;font-size:12px}
+
+/* rota */
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px;position:relative}
+.route::before{content:"";position:absolute;left:29px;top:30px;bottom:30px;width:2px;background:var(--line)}
+.route li{position:relative}
+.wp{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:none;border:0;padding:6px;border-radius:12px}
+.wp:hover{background:var(--surface-2)}
+.node{--p:0;width:48px;height:48px;border-radius:50%;flex:none;position:relative;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0)}
+.node::after{content:attr(data-n);position:absolute;inset:4px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:600 14px var(--mono)}
+.wp.done .node::after{background:var(--brand);color:var(--on-brand)}
+.wp .t{font:700 18px/1.2 var(--serif)}
+.wp .m{font-size:12px;color:var(--muted)}
+.wp .pc{margin-left:auto;font:600 13px var(--mono)}
+.wp.tbd .t{color:var(--muted);font-style:italic}
+@media(min-width:960px){
+  .route{grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+  .route::before{left:6%;right:6%;top:30px;bottom:auto;width:auto;height:2px}
+  .wp{flex-direction:column;text-align:center;align-items:center;gap:8px;padding:6px 4px 10px}
+  .node{width:56px;height:56px}
+  .wp .pc{margin:0}
+}
+
+/* pilares */
+.pillars{display:flex;flex-direction:column;gap:14px}
+.pil{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center}
+.pil .dot{width:10px;height:10px;border-radius:50%}
+.pil h4{font:600 14px var(--sans)}
+.pil p{grid-column:2/4;font-size:12.5px;color:var(--muted)}
+.pil .bar{grid-column:1/4;margin-top:6px}
+.pil .bar i{background:var(--c)}
+
+/* horas */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:92px;margin:6px 0 4px}
+.wk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.wk i{display:block;width:100%;max-width:30px;background:var(--brand);border-radius:5px 5px 2px 2px;min-height:3px;opacity:.9}
+.wk.zero i{background:var(--line)}
+.wk span{font:500 10px var(--mono);color:var(--muted)}
+.wk.today span{color:var(--signal);font-weight:600}
+.goal-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.goal-row .mono{font-weight:600}
+.timer{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.timer .tm{font:600 34px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:112px}
+.timer .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* fichário */
+.quotes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.q{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px;text-align:left;width:100%}
+.q:hover{border-color:var(--muted);border-left-color:var(--gold)}
+.q blockquote{margin:6px 0;font:500 20px/1.35 var(--serif)}
+.q p{font-size:13px;color:var(--muted)}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px;text-align:center}
+
+/* obras */
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+input[type=text],input[type=search],input[type=number],input[type=date],input[type=datetime-local],select,textarea{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:0;border-color:transparent}
+.filters input{flex:1 1 260px;width:auto}.filters select{width:auto}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.book-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:16px 18px}
+.book-h:hover{background:var(--surface-2)}
+.bn{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#F4F1EA;display:grid;place-items:center;font:600 15px var(--mono)}
+.book-h h3{font:700 22px/1.2 var(--serif);text-wrap:balance}
+.book-h .sub{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font:500 11px var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-right:6px;white-space:nowrap}
+.chip.p-Compreensão{color:var(--p1);border-color:currentColor}.chip.p-Sentido{color:var(--p2);border-color:currentColor}.chip.p-Adaptação{color:var(--p3);border-color:currentColor}
+.chip.prov{border-style:dashed}
+.sc{text-align:right;min-width:92px}
+.sc b{font:600 15px var(--mono)}
+.sc .bar{margin-top:6px}
+.book-b{border-top:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;background:var(--surface-2)}
+.book-b[hidden]{display:none}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.two-eq{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel label,.lbl{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.sl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pg{display:flex;align-items:flex-end;gap:10px;margin:6px 0 14px}
+.pg label{flex:1;margin:0;font-size:12px;color:var(--muted);min-width:0}
+.pg input{margin-top:4px;font:600 20px var(--mono);font-variant-numeric:tabular-nums}
+.pg .of{padding-bottom:11px;color:var(--muted)}
+.pbar{position:relative;height:14px;border-radius:99px;background:var(--line)}
+.pbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.pbar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--gold);border-radius:2px}
+.pinfo{margin-top:12px;font-size:13px;display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.pinfo b{color:var(--ink)}
+.quick{display:flex;gap:8px;margin-top:12px}
+.dates{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dates label{margin:0;font-size:12px;color:var(--muted)}
+.dates input{margin-top:4px}
+.steps{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.steps{grid-template-columns:1fr 1fr}.steps .wide{grid-column:1/3}}
+.step{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:9px 11px;font-size:13px;font-weight:500}
+.step .bx{flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:12px;color:transparent}
+.step[aria-pressed="true"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.step[aria-pressed="true"] .bx{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{resize:vertical;min-height:84px}
+.quote-ta{font-family:var(--serif);font-size:20px}
+details.edit summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details.edit .two{margin-top:12px}
+.row-end{display:flex;justify-content:flex-end;gap:8px}
+
+/* encontros */
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.sess{display:flex;flex-direction:column;gap:8px}
+.s{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.s-row{display:flex;gap:12px;align-items:center}
+.ck{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--muted);background:var(--surface-2);display:grid;place-items:center;color:transparent;font-size:13px}
+.s.on .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.s.on .s-t{color:var(--muted);text-decoration:line-through}
+.s-m{flex:1;min-width:0}
+.s-t{font-weight:600;font-size:14px;text-wrap:balance}
+.s-d{font:500 12px var(--mono);color:var(--muted)}
+.s-note{margin:8px 0 0 34px;font-size:13px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.s-edit{margin:10px 0 0 34px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.s-edit{grid-template-columns:180px minmax(0,1fr) auto}}
+.s-edit[hidden]{display:none}
+.hint{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+
+/* diálogos e toast */
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:22px;width:min(560px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(3,12,20,.6)}
+dialog h3{font:600 26px var(--serif);margin-bottom:6px}
+dialog p{color:var(--muted);font-size:13px;margin-bottom:12px}
+dialog textarea{min-height:200px;font:12px/1.5 var(--mono)}
+.dlg-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#F4F1EA;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:500;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot-note{margin-top:28px;font-size:12px;color:var(--muted);max-width:760px}
+.foot-note a{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body style="visibility:hidden">
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="21.5" stroke="#B8915A" stroke-width="1.4"/>
+        <path d="M24 39C24 31 24 22 24 10" stroke="#B8915A" stroke-width="1.4" stroke-linecap="round"/>
+        <g fill="#B8915A"><ellipse cx="18.5" cy="31" rx="5.2" ry="2.2" transform="rotate(-35 18.5 31)"/><ellipse cx="29.5" cy="28.5" rx="5.2" ry="2.2" transform="rotate(35 29.5 28.5)"/><ellipse cx="18.5" cy="23.5" rx="5.2" ry="2.2" transform="rotate(-35 18.5 23.5)"/><ellipse cx="29.5" cy="21" rx="5.2" ry="2.2" transform="rotate(35 29.5 21)"/><ellipse cx="24" cy="12.5" rx="2.2" ry="4.4"/></g>
+      </svg>
+      <div>
+        <span class="eyebrow">Instituto AEGIS · Clube de Leitura 2027</span>
+        <h1>Antes do Colapso</h1>
+      </div>
+    </div>
+    <div class="count" aria-live="off">
+      <span class="eyebrow">Aula inaugural · quinta, 14 jan 2027, 20h (Brasília)</span>
+      <div class="cd" id="cd"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Seções">
+  <div class="wrap tabs-in">
+    <a class="tab" href="index.html">← Painel</a>
+    <a class="tab" href="#travessia" data-tab="travessia">Travessia</a>
+    <a class="tab" href="#obras" data-tab="obras">Obras <span class="badge" id="b-obras">0/8</span></a>
+    <a class="tab" href="#encontros" data-tab="encontros">Encontros <span class="badge" id="b-enc">0/35</span></a>
+    <span class="sp"></span>
+    <span class="sync" id="sync" role="status">Só neste navegador</span>
+    <button class="tool" data-act="backup">Backup</button>
+  </div>
+</nav>
+
+<main><div class="wrap" id="view"></div></main>
+
+<dialog id="dlg-backup">
+  <h3>Backup do diário</h3>
+  <p>Copie o texto abaixo e guarde onde quiser. Para restaurar, cole um backup aqui e use o botão de restaurar. Os dados ficam salvos apenas neste navegador; para levá-los a outro aparelho, use o backup.</p>
+  <textarea id="backup-text" spellcheck="false" aria-label="Conteúdo do backup"></textarea>
+  <div class="dlg-btns">
+    <button class="btn" data-act="reset-ask">Apagar tudo</button>
+    <button class="btn" data-act="backup-copy">Copiar</button>
+    <button class="btn pri" data-act="backup-restore">Restaurar do texto</button>
+    <button class="btn" data-act="dlg-close" data-dlg="dlg-backup">Fechar</button>
+  </div>
+</dialog>
+<dialog id="dlg-reset">
+  <h3>Apagar todo o progresso?</h3>
+  <p>Marcações, fichamentos, horas e notas deste navegador voltam ao estado inicial. Não há como desfazer, a não ser por um backup.</p>
+  <div class="dlg-btns">
+    <button class="btn" data-act="dlg-close" data-dlg="dlg-reset">Cancelar</button>
+    <button class="btn pri" data-act="reset-do">Apagar</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== dados ===================== */
+const KEY='aegis_antes_do_colapso_v2';
+const VER=3;
+const PILLARS=[
+  {n:'Compreensão',c:'var(--p1)',d:'Entender como pessoas e sociedades reagem à mudança, sem pânico e sem ilusão.'},
+  {n:'Sentido',c:'var(--p2)',d:'Encontrar razões para seguir em pé quando nada externo pode ser controlado.'},
+  {n:'Adaptação',c:'var(--p3)',d:'Transformar a crise em crescimento, individual e coletivo, inclusive diante da inteligência artificial.'}
+];
+const STEPS=['Leitura, etapa 1','Encontro ao vivo, parte 1','Leitura, etapa 2','Encontro ao vivo, parte 2','Síntese AEGIS (PDF) lida'];
+
+function makeDefault(){
+  const B=(n,title,author,theme,pillar,meet1)=>({id:'book-'+n,n,title,author,theme,pillar,pages:0,pageNow:0,start:'',meet1:meet1||'',meet2:'',steps:[false,false,false,false,false],quote:'',notes:''});
+  const live=[];
+  for(let n=1;n<=8;n++){for(let p=1;p<=2;p++){live.push({id:`l-${n}-${p}`,book:n,part:p,date:'',watched:false,note:''})}}
+  live.push({id:'l-vig',book:0,part:0,date:'',watched:false,note:''});
+  const bonus=[{id:'b-0',title:'Live inaugural, O Ponto da Virada',watched:false,note:''}];
+  for(let n=1;n<=8;n++){for(let p=1;p<=2;p++){bonus.push({id:`b-${n}-${p}`,title:`Livro ${n} de 2026, encontro ${p}`,watched:false,note:''})}}
+  bonus.push({id:'b-vig',title:'A Vigília do Conhecimento 2026',watched:false,note:''});
+  return {
+    v:VER, goal:5, log:[], pomo:0, updatedAt:0,
+    books:[
+      B(1,'A Incrível Viagem de Shackleton','Alfred Lansing','O grupo diante do desastre','Compreensão','2027-01-14T20:00'),
+      B(2,'Humanidade','Rutger Bregman','O que a crise revela sobre nós','Compreensão'),
+      B(3,'Em Busca de Sentido','Viktor E. Frankl','A última liberdade humana','Sentido'),
+      B(4,'A Próxima Onda','Mustafa Suleyman','Tecnologia que ninguém consegue conter','Adaptação'),
+      B(5,'A Bailarina de Auschwitz','Edith Eger','Sobreviver ao trauma e escolher a liberdade','Sentido'),
+      B(6,'Antifrágil','Nassim Nicholas Taleb','Sistemas que melhoram sob estresse','Adaptação'),
+      B(7,'O Fim Está Próximo','Dan Carlin','Como o passado ilumina o risco do presente','Compreensão'),
+      B(8,'Reviravolta','Jared Diamond','Como nações atravessam crises','Adaptação')
+    ],
+    live,bonus
+  };
+}
+
+/* ===================== estado ===================== */
+let mem=null;
+/* Versões antigas guardavam outros títulos e um percentual de leitura. Mantém horas, notas e etapas; refaz os livros. */
+function migrate(p){
+  const d=makeDefault();
+  if(p&&p.v===VER)return Object.assign(d,p);
+  const old=(p&&Array.isArray(p.books))?p.books:[];
+  d.goal=(p&&p.goal)||5;d.log=(p&&p.log)||[];d.pomo=(p&&p.pomo)||0;d.updatedAt=(p&&p.updatedAt)||0;
+  if(p&&Array.isArray(p.live)&&p.live.length===d.live.length)d.live=p.live.map(s=>Object.assign({},s,{date:s.book?'':''}));
+  if(p&&Array.isArray(p.bonus)&&p.bonus.length===d.bonus.length)d.bonus=p.bonus;
+  d.books.forEach((b,i)=>{const o=old[i];if(o){b.quote=o.quote||'';b.notes=o.notes||'';if(Array.isArray(o.steps))b.steps=o.steps}});
+  return d;
+}
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.books)&&p.books.length===8)return migrate(p)}}catch(e){}
+  return mem?JSON.parse(mem):makeDefault();
+}
+function save(){S.updatedAt=Date.now();const s=JSON.stringify(S);mem=s;try{localStorage.setItem(KEY,s)}catch(e){}}
+let S=load();
+
+const ui={open:null,q:'',p:'all',sub:'2027',noteOpen:{}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ===================== cálculos ===================== */
+const score=b=>b.pages>0?Math.min(100,Math.round(b.pageNow/b.pages*100)):0;
+const pgText=b=>b.pages>0?`p. ${b.pageNow} de ${b.pages}`:'total de págs. a informar';
+const DAY=864e5;
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const fmtD=v=>{if(!v)return '';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}).replace(/\./g,'')};
+const fmtDT=v=>{if(!v)return '';const d=new Date(v);return isNaN(d)?'':d.toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(/\./g,'')};
+const sDate=s=>s.book?S.books[s.book-1]['meet'+s.part]:s.date;
+const setSDate=(s,v)=>{if(s.book)S.books[s.book-1]['meet'+s.part]=v;else s.date=v};
+const upcoming=()=>S.live.filter(s=>!s.watched&&sDate(s)&&new Date(sDate(s))>Date.now()-2*36e5).sort((a,b)=>new Date(sDate(a))-new Date(sDate(b)))[0];
+function paceHTML(b){
+  if(!(b.pages>0))return '<span>Informe o total de páginas da sua edição para ver o avanço exato.</span>';
+  const rem=b.pages-b.pageNow, half=Math.ceil(b.pages/2), L=[];
+  L.push(`<span><b class="mono">p. ${b.pageNow} de ${b.pages}</b> · ${score(b)}% · ${rem>0?`faltam ${rem} páginas`:'livro concluído'}</span>`);
+  L.push(`<span>Marca de metade: p. ${half}${b.pageNow>=half?' (já passou)':''}</span>`);
+  if(b.start&&b.pageNow>0&&rem>0){
+    const [y,m,d]=b.start.split('-').map(Number),s0=new Date(y,m-1,d);
+    if(s0<=today0()){
+      const days=Math.round((today0()-s0)/DAY)+1,pace=b.pageNow/days;
+      L.push(`<span>Ritmo desde o início: <b class="mono">${pace.toFixed(1)}</b> págs/dia. No ritmo atual, termina em ${fmtD(dkey(new Date(today0().getTime()+Math.ceil(rem/pace)*DAY)))}.</span>`);
+    }
+  }
+  const left=v=>Math.ceil((new Date(v)-Date.now())/DAY);
+  if(b.meet1&&b.pageNow<half){const dl=left(b.meet1);if(dl>0)L.push(`<span>Até o encontro 1 (${fmtDT(b.meet1)}): <b class="mono">${Math.ceil((half-b.pageNow)/dl)}</b> págs/dia para chegar à metade.</span>`)}
+  if(b.meet2&&rem>0){const dl=left(b.meet2);if(dl>0)L.push(`<span>Até o encontro 2 (${fmtDT(b.meet2)}): <b class="mono">${Math.ceil(rem/dl)}</b> págs/dia para terminar.</span>`)}
+  return L.join('');
+}
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function weekDays(){const n=new Date();const dow=(n.getDay()+6)%7;const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow);return [...Array(7)].map((_,i)=>new Date(m.getFullYear(),m.getMonth(),m.getDate()+i))}
+const hoursOn=k=>S.log.filter(l=>l.d===k).reduce((a,l)=>a+l.h,0);
+const totalHours=()=>S.log.reduce((a,l)=>a+l.h,0);
+const weekHours=()=>weekDays().reduce((a,d)=>a+hoursOn(dkey(d)),0);
+function metrics(){
+  const scores=S.books.map(score);
+  const avg=Math.round(scores.reduce((a,b)=>a+b,0)/8);
+  const booksDone=scores.filter(x=>x>=100).length;
+  const liveDone=S.live.filter(x=>x.watched).length, bonusDone=S.bonus.filter(x=>x.watched).length;
+  const overall=Math.round(avg*.7+(liveDone/S.live.length*100)*.3);
+  return {avg,booksDone,liveDone,liveTotal:S.live.length,bonusDone,bonusTotal:S.bonus.length,overall};
+}
+function addHours(h){S.log.push({d:dkey(new Date()),h});save();chrome();if(tab()==='travessia')renderView()}
+const livTitle=s=>s.book===0?'A Vigília do Conhecimento 2027, síntese geral do ciclo':`${S.books[s.book-1].title}, encontro ${s.part}`;
+
+/* ===================== topo ===================== */
+const TARGET=new Date('2027-01-14T20:00:00-03:00').getTime();
+function tickCountdown(){
+  const el=$('#cd');if(!el)return;
+  const diff=TARGET-Date.now();
+  if(diff<=0){el.innerHTML='<span class="live">Ciclo 2027 em andamento</span>';return}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;
+  el.innerHTML=`<div><b>${d}</b><i>dias</i></div><div><b>${String(h).padStart(2,'0')}</b><i>h</i></div><div><b>${String(m).padStart(2,'0')}</b><i>min</i></div>`;
+}
+function chrome(){
+  const m=metrics();
+  $('#b-obras').textContent=`${m.booksDone}/8`;
+  $('#b-enc').textContent=`${m.liveDone+m.bonusDone}/${m.liveTotal+m.bonusTotal}`;
+}
+
+/* ===================== roteamento ===================== */
+const TABS=['travessia','obras','encontros'];
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'travessia'};
+function renderView(){
+  const t=tab();
+  document.querySelectorAll('.tab').forEach(a=>a.dataset.tab===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#view').innerHTML={travessia:vTravessia,obras:vObras,encontros:vEncontros}[t]();
+  if(t==='obras')renderBookList();
+  if(t==='encontros')renderSessions();
+  tickTimer();chrome();
+}
+window.addEventListener('hashchange',()=>{renderView();window.scrollTo({top:0})});
+
+/* ===================== Travessia ===================== */
+function nextStep(){
+  for(const b of S.books){
+    if(score(b)>=100)continue;
+    const i=b.steps.findIndex(x=>!x);
+    return {b,label:i>=0?STEPS[i]:`Concluir a leitura (${score(b)}%)`};
+  }
+  return null;
+}
+function vTravessia(){
+  const m=metrics(), ns=nextStep();
+  const nextLive=S.live.find(x=>!x.watched), up=upcoming();
+  const C=2*Math.PI*52, off=C*(1-m.overall/100);
+  const wk=weekDays(), todayK=dkey(new Date()), mx=Math.max(1,...wk.map(d=>hoursOn(dkey(d))));
+  const dn=['seg','ter','qua','qui','sex','sáb','dom'];
+  const quotes=S.books.filter(b=>b.quote||b.notes);
+  const started=Date.now()>=TARGET;
+  return `<div class="stack">
+  <div class="grid g-sum">
+    <div class="card ring-card">
+      <div class="ring"><svg width="116" height="116" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--brand)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><div class="v">${m.overall}%</div></div>
+      <div><strong>Travessia concluída</strong><p>Obras pesam 70% e encontros de 2027 pesam 30%.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Obras concluídas</span><b>${m.booksDone}<small>/8</small></b><div class="bar"><i style="width:${m.avg}%"></i></div></div>
+      <div class="stat"><span>Encontros 2027</span><b>${m.liveDone}<small>/${m.liveTotal}</small></b><div class="bar"><i style="width:${m.liveDone/m.liveTotal*100}%"></i></div></div>
+      <div class="stat"><span>Bônus 2026</span><b>${m.bonusDone}<small>/${m.bonusTotal}</small></b><div class="bar"><i style="width:${m.bonusDone/m.bonusTotal*100}%"></i></div></div>
+      <div class="stat"><span>Horas de estudo</span><b>${totalHours().toFixed(1)}<small>h</small></b><div class="bar"><i style="width:${Math.min(100,weekHours()/S.goal*100)}%"></i></div></div>
+    </div>
+  </div>
+
+  <div class="next">
+    <div class="col"><span class="eyebrow">Próximo passo</span>
+      <h3>${ns?`Livro ${ns.b.n}: ${esc(ns.label)}`:'Travessia completa. Descanse a bússola.'}</h3>
+      ${ns?`<span class="eyebrow" style="text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:13px">${esc(ns.b.title)} · ${pgText(ns.b)}</span>`:''}</div>
+    <div class="col"><span class="eyebrow">${up?'Próximo encontro':(started?'Encontros':'Enquanto o ciclo não começa')}</span>
+      <h3 style="font-size:19px">${up?`${esc(livTitle(up))} · ${esc(fmtDT(sDate(up)))}`:(started?(nextLive?esc(livTitle(nextLive))+' (sem data)':'Todos os encontros assistidos'):`${m.bonusTotal-m.bonusDone} gravações do Bônus 2026 para assistir`)}</h3></div>
+    ${ns?`<button class="btn pri" data-act="openbook" data-id="${ns.b.id}">Abrir obra</button>`:''}
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>A rota dos 8 livros</h2><p>Cada marco mostra o avanço da obra. Toque para abrir.</p></div>
+    <ol class="route">${S.books.map(b=>{const s=score(b);return `<li><button class="wp ${s>=100?'done':''}"data-act="openbook" data-id="${b.id}">
+      <span class="node" data-n="${b.n}" style="--p:${s}"></span>
+      <span><span class="t">${esc(b.title)}</span><br><span class="m">${esc(b.author)}<br>${pgText(b)}${b.start?' · início '+fmtD(b.start):''}</span></span>
+      <span class="pc">${s}%</span></button></li>`}).join('')}</ol>
+  </section>
+
+  <div class="grid g-two">
+    <section class="card">
+      <div class="card-head"><h2>Os três pilares</h2><p>Média das obras ligadas a cada pilar</p></div>
+      <div class="pillars">${PILLARS.map(p=>{const bs=S.books.filter(b=>b.pillar===p.n);const a=bs.length?Math.round(bs.reduce((x,b)=>x+score(b),0)/bs.length):0;
+        return `<div class="pil" style="--c:${p.c}"><span class="dot" style="background:${p.c}"></span><h4>${p.n}</h4><b class="mono">${a}%</b><p>${p.d}</p><div class="bar"><i style="width:${a}%"></i></div></div>`}).join('')}</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Leitura da semana</h2><p class="mono">${weekHours().toFixed(1)}h de ${S.goal.toFixed(1)}h</p></div>
+      <div class="week">${wk.map((d,i)=>{const h=hoursOn(dkey(d));return `<div class="wk ${h?'':'zero'} ${dkey(d)===todayK?'today':''}" title="${h.toFixed(1)}h"><i style="height:${Math.max(3,h/mx*100)}%"></i><span>${dn[i]}</span></div>`}).join('')}</div>
+      <div class="goal-row">
+        <span>Meta semanal</span>
+        <button class="btn sm" data-act="goal" data-d="-0.5" aria-label="Diminuir meta">−</button>
+        <span class="mono">${S.goal.toFixed(1)}h</span>
+        <button class="btn sm" data-act="goal" data-d="0.5" aria-label="Aumentar meta">+</button>
+        <button class="btn sm" data-act="log" data-h="0.5" style="margin-left:auto">Registrar +30 min</button>
+      </div>
+      <div class="timer">
+        <div class="tm" id="tm">30:00</div>
+        <div class="btns">
+          <button class="btn pri" data-act="t-go" id="t-go">Iniciar</button>
+          <button class="btn" data-act="t-reset">Reiniciar</button>
+          <button class="btn" data-act="t-mode" id="t-mode">Leitura 30 min</button>
+        </div>
+        <span class="eyebrow" style="width:100%">Sessões de leitura concluídas: <b class="mono" style="color:var(--ink)">${S.pomo}</b>. Cada sessão de 30 min soma 0,5h.</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>Fichário de citações e notas</h2><p>${quotes.length} ${quotes.length===1?'obra com registro':'obras com registro'}</p></div>
+    ${quotes.length?`<div class="quotes">${quotes.map(b=>`<button class="q" data-act="openbook" data-id="${b.id}"><span class="eyebrow">Livro ${b.n} · ${esc(b.title)}</span>${b.quote?`<blockquote>${esc(b.quote)}</blockquote>`:''}${b.notes?`<p>${esc(b.notes.length>150?b.notes.slice(0,150)+'…':b.notes)}</p>`:''}</button>`).join('')}</div>`
+    :'<div class="empty">Nada registrado ainda. Abra uma obra e salve uma citação ou uma nota.</div>'}
+  </section>
+
+  <p class="foot-note">A página oficial confirma 8 livros de não ficção, 16 encontros ao vivo (dois por livro), início em 14 de janeiro de 2027 e o Bônus 2026 com 18 gravações. Títulos, ordem e pilar de cada livro vêm de você e são editáveis. Páginas e datas também. Fonte: <a href="https://www.institutoaegis.com.br/antes-do-colapso" target="_blank" rel="noopener noreferrer">institutoaegis.com.br/antes-do-colapso</a>.</p>
+  </div>`;
+}
+
+/* ===================== Obras ===================== */
+function vObras(){
+  return `<div class="stack">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Buscar por título, autor, tema, citação ou nota" value="${esc(ui.q)}" aria-label="Buscar obras">
+      <select id="pf" aria-label="Filtrar por pilar"><option value="all">Todos os pilares</option>${PILLARS.map(p=>`<option ${ui.p===p.n?'selected':''}>${p.n}</option>`).join('')}</select>
+    </div>
+    <div class="stack" id="booklist"></div></div>`;
+}
+function renderBookList(){
+  const q=ui.q.toLowerCase().trim();
+  const list=S.books.filter(b=>(ui.p==='all'||b.pillar===ui.p)&&(!q||[b.title,b.author,b.theme,b.quote,b.notes].join(' ').toLowerCase().includes(q)));
+  $('#booklist').innerHTML=list.length?list.map(bookCard).join(''):'<div class="empty">Nenhuma obra corresponde à busca.</div>';
+}
+function bookCard(b){
+  const s=score(b), open=ui.open===b.id||!!(ui.q);
+  return `<article class="book" id="${b.id}">
+  <button class="book-h" data-act="togglebook" data-id="${b.id}" aria-expanded="${open}">
+    <span class="bn">${b.n}</span>
+    <span><h3>${esc(b.title)}</h3><span class="sub">${esc(b.author)}</span><br>
+      <span class="chip p-${b.pillar}">${b.pillar}</span><span class="chip">${b.start?'início '+fmtD(b.start):'início a definir'}</span><span class="sub">${esc(b.theme)}</span></span>
+    <span class="sc"><b id="sc-${b.id}">${s}%</b><span class="sub mono" id="sp-${b.id}" style="display:block;font-size:12px">${pgText(b)}</span><div class="bar"><i id="sb-${b.id}" style="width:${s}%"></i></div></span>
+  </button>
+  <div class="book-b" ${open?'':'hidden'}>
+    <div class="two">
+      <div class="panel">
+        <span class="lbl">Leitura</span>
+        <div class="pg">
+          <label for="pn-${b.id}">Página em que estou<input type="number" inputmode="numeric" min="0" id="pn-${b.id}" data-id="${b.id}" value="${b.pageNow||''}" placeholder="0"></label>
+          <span class="of">de</span>
+          <label for="pt-${b.id}">Total de páginas<input type="number" inputmode="numeric" min="0" id="pt-${b.id}" data-id="${b.id}" value="${b.pages||''}" placeholder="0"></label>
+        </div>
+        <div class="pbar" title="O traço laranja marca a metade do livro"><i id="pf-${b.id}" style="width:${s}%"></i></div>
+        <div class="pinfo" id="pi-${b.id}">${paceHTML(b)}</div>
+        <div class="quick"><button class="btn sm" data-act="addpg" data-id="${b.id}" data-n="10">+10 págs</button><button class="btn sm" data-act="addpg" data-id="${b.id}" data-n="25">+25 págs</button></div>
+        <div class="dates">
+          <label for="ds-${b.id}">Início da leitura<input type="date" id="ds-${b.id}" value="${esc(b.start)}"></label>
+          <label for="m1-${b.id}">Encontro 1 (data e hora)<input type="datetime-local" id="m1-${b.id}" value="${esc(b.meet1)}"></label>
+          <label for="m2-${b.id}">Encontro 2 (data e hora)<input type="datetime-local" id="m2-${b.id}" value="${esc(b.meet2)}"></label>
+        </div>
+      </div>
+      <div class="panel"><span class="lbl">Etapas do ciclo</span>
+        <div class="steps">${STEPS.map((l,i)=>`<button class="step ${i===4?'wide':''}" data-act="step" data-id="${b.id}" data-i="${i}" aria-pressed="${b.steps[i]}"><span class="bx">✓</span>${l}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="two two-eq">
+      <div><label class="lbl" for="qt-${b.id}">Citação marcante</label><textarea id="qt-${b.id}" class="quote-ta" placeholder="Uma passagem que vale voltar a ler">${esc(b.quote)}</textarea></div>
+      <div><label class="lbl" for="nt-${b.id}">Fichamento e reflexões</label><textarea id="nt-${b.id}" placeholder="Conexões com os debates, ideias para levar aos encontros">${esc(b.notes)}</textarea></div>
+    </div>
+    <details class="edit"><summary>Editar dados da obra</summary>
+      <div class="two two-eq">
+        <div><label class="lbl" for="et-${b.id}">Título</label><input type="text" id="et-${b.id}" value="${esc(b.title)}"></div>
+        <div><label class="lbl" for="ea-${b.id}">Autor</label><input type="text" id="ea-${b.id}" value="${esc(b.author)}"></div>
+        <div><label class="lbl" for="eh-${b.id}">Tema</label><input type="text" id="eh-${b.id}" value="${esc(b.theme)}"></div>
+        <div><label class="lbl" for="ep-${b.id}">Pilar</label><select id="ep-${b.id}">${PILLARS.map(p=>`<option ${b.pillar===p.n?'selected':''}>${p.n}</option>`).join('')}</select></div>
+      </div>
+    </details>
+    <div class="row-end"><button class="btn pri" data-act="savebook" data-id="${b.id}">Salvar obra</button></div>
+  </div></article>`;
+}
+
+/* ===================== Encontros ===================== */
+function vEncontros(){
+  return `<div class="stack"><div class="sbar">
+    <div class="seg" role="group" aria-label="Ciclo"><button data-act="sub" data-v="2027" aria-pressed="${ui.sub==='2027'}">Ciclo 2027 · 16 + Vigília</button><button data-act="sub" data-v="2026" aria-pressed="${ui.sub==='2026'}">Bônus 2026 · 18 gravações</button></div>
+    <span class="mono" id="sum" style="font-size:13px;color:var(--muted)"></span></div>
+    <div id="hint"></div><div class="sess" id="sess"></div></div>`;
+}
+function renderSessions(){
+  const is27=ui.sub==='2027', list=is27?S.live:S.bonus, done=list.filter(x=>x.watched).length;
+  $('#sum').textContent=`${done} de ${list.length} ${is27?'encontros assistidos':'gravações assistidas'}`;
+  $('#hint').innerHTML=is27?'<div class="hint">Cadastre a data e a hora de cada encontro em "Data e nota", ou na página do livro. É o mesmo campo nos dois lugares e alimenta o ritmo de leitura.</div>'
+    :'<div class="hint"><b>Acervo Bônus 2026, O Ponto da Virada.</b> Live inaugural, 16 encontros dos livros de 2026 e a Vigília do Conhecimento 2026, para estudar antes de o ciclo de 2027 começar.</div>';
+  const upn=is27?upcoming():null;
+  $('#sess').innerHTML=list.map(s=>{
+    const title=is27?livTitle(s):s.title, k=is27?'27':'26', openN=ui.noteOpen[s.id];
+    return `<div class="s ${s.watched?'on':''}" id="s-${s.id}">
+      <div class="s-row"><button class="ck" data-act="watch" data-k="${k}" data-id="${s.id}" aria-label="Marcar como assistido" aria-pressed="${s.watched}">✓</button>
+        <div class="s-m"><div class="s-t">${esc(title)}</div>${is27?`<div class="s-d">${s.id==='l-1-1'?'Aula inaugural · ':''}${sDate(s)?esc(fmtDT(sDate(s))):'data a cadastrar'}${upn&&upn.id===s.id?' · <b style="color:var(--signal)">próximo</b>':''}</div>`:''}</div>
+        <button class="btn sm" data-act="snote" data-id="${s.id}">${is27?'Data e nota':(s.note?'Editar nota':'Anotar')}</button></div>
+      ${s.note?`<div class="s-note">${esc(s.note)}</div>`:''}
+      <div class="s-edit" ${openN?'':'hidden'}>
+        ${is27?`<input type="datetime-local" id="sd-${s.id}" value="${esc(sDate(s))}" aria-label="Data e hora do encontro">`:'<span></span>'}
+        <input type="text" id="sn-${s.id}" value="${esc(s.note)}" placeholder="Uma linha sobre o que ficou" aria-label="Nota">
+        <button class="btn pri" data-act="ssave" data-k="${k}" data-id="${s.id}">Salvar</button></div></div>`}).join('');
+}
+
+/* ===================== cronômetro ===================== */
+const T={mode:'read',left:1800,end:0,run:false,iv:null};
+const tlen=()=>T.mode==='read'?1800:600;
+function tickTimer(){
+  const tm=$('#tm');if(!tm)return;
+  tm.textContent=`${String(Math.floor(T.left/60)).padStart(2,'0')}:${String(T.left%60).padStart(2,'0')}`;
+  $('#t-go').textContent=T.run?'Pausar':(T.left<tlen()?'Retomar':'Iniciar');
+  $('#t-mode').textContent=T.mode==='read'?'Leitura 30 min':'Fichamento 10 min';
+}
+function tStep(){
+  T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000));
+  if(T.left<=0){
+    clearInterval(T.iv);T.run=false;
+    if(T.mode==='read'){S.pomo++;T.mode='reflect';T.left=tlen();toast('Sessão concluída. +0,5h registradas.');addHours(.5);return}
+    T.mode='read';T.left=tlen();toast('Pausa concluída. Hora de ler.');
+  }
+  tickTimer();
+}
+function tGo(){
+  if(T.run){clearInterval(T.iv);T.run=false;tickTimer();return}
+  T.run=true;T.end=Date.now()+T.left*1000;T.iv=setInterval(tStep,500);tickTimer();
+}
+function tReset(){clearInterval(T.iv);T.run=false;T.left=tlen();tickTimer()}
+
+/* ===================== ações ===================== */
+const book=id=>S.books.find(b=>b.id===id);
+function refreshScore(b){
+  const s=score(b),set=(p,f)=>{const e=document.getElementById(p+b.id);if(e)f(e)};
+  set('sc-',e=>e.textContent=s+'%');set('sb-',e=>e.style.width=s+'%');set('sp-',e=>e.textContent=pgText(b));
+  set('pf-',e=>e.style.width=s+'%');set('pi-',e=>e.innerHTML=paceHTML(b));
+}
+function readBook(id){
+  const b=book(id);if(!b)return;
+  const g=x=>$(x+id);
+  b.quote=g('#qt-').value.trim();b.notes=g('#nt-').value.trim();
+  b.title=g('#et-').value.trim()||b.title;b.author=g('#ea-').value.trim()||b.author;
+  b.theme=g('#eh-').value.trim()||b.theme;b.pillar=g('#ep-').value;
+}
+const ACT={
+  openbook(el){ui.open=el.dataset.id;ui.q='';ui.p='all';if(tab()==='obras'){renderView()}else{location.hash='#obras'}
+    setTimeout(()=>{const n=document.getElementById(ui.open);if(n)n.scrollIntoView({behavior:'smooth',block:'start'})},60)},
+  togglebook(el){ui.open=ui.open===el.dataset.id?null:el.dataset.id;ui.q='';const q=$('#q');if(q)q.value='';renderBookList()},
+  step(el){const b=book(el.dataset.id),i=+el.dataset.i;b.steps[i]=!b.steps[i];el.setAttribute('aria-pressed',b.steps[i]);refreshScore(b);save();chrome()},
+  addpg(el){const b=book(el.dataset.id),n=+el.dataset.n;b.pageNow=b.pages>0?Math.min(b.pages,b.pageNow+n):b.pageNow+n;
+    const pn=$('#pn-'+b.id);if(pn)pn.value=b.pageNow;refreshScore(b);save();chrome()},
+  savebook(el){readBook(el.dataset.id);save();renderBookList();chrome();toast('Obra salva')},
+  sub(el){ui.sub=el.dataset.v;renderView()},
+  watch(el){const l=el.dataset.k==='27'?S.live:S.bonus,s=l.find(x=>x.id===el.dataset.id);s.watched=!s.watched;save();renderSessions();chrome()},
+  snote(el){ui.noteOpen[el.dataset.id]=!ui.noteOpen[el.dataset.id];renderSessions()},
+  ssave(el){const l=el.dataset.k==='27'?S.live:S.bonus,id=el.dataset.id,s=l.find(x=>x.id===id);
+    s.note=$('#sn-'+id).value.trim();const d=$('#sd-'+id);if(d)setSDate(s,d.value);ui.noteOpen[id]=false;save();renderSessions();toast('Salvo')},
+  goal(el){S.goal=Math.max(1,+(S.goal+ +el.dataset.d).toFixed(1));save();renderView()},
+  log(el){addHours(+el.dataset.h);toast('+30 min registrados')},
+  't-go':tGo,'t-reset':tReset,
+  't-mode'(){T.mode=T.mode==='read'?'reflect':'read';tReset()},
+  backup(){$('#backup-text').value=JSON.stringify(S,null,1);$('#dlg-backup').showModal()},
+  'backup-copy'(){const t=$('#backup-text');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>toast('Copiado'),()=>toast(ok?'Copiado':'Selecione o texto e copie'));else toast(ok?'Copiado':'Selecione o texto e copie')},
+  'backup-restore'(){try{const p=JSON.parse($('#backup-text').value);
+    if(!p||!Array.isArray(p.books)||p.books.length!==8||!Array.isArray(p.live))throw 0;
+    S=migrate(p);save();$('#dlg-backup').close();renderView();toast('Backup restaurado')}catch(e){toast('Texto inválido. Cole o backup completo.')}},
+  'reset-ask'(){$('#dlg-backup').close();$('#dlg-reset').showModal()},
+  'reset-do'(){S=makeDefault();save();ui.open=null;$('#dlg-reset').close();renderView();toast('Diário reiniciado')},
+  'dlg-close'(el){document.getElementById(el.dataset.dlg).close()}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f)f(el)});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.matches('input[type=number][data-id]')){
+    const b=book(t.dataset.id),v=Math.max(0,parseInt(t.value,10)||0);
+    if(t.id.startsWith('pt-')){b.pages=v;if(v>0&&b.pageNow>v){b.pageNow=v;const pn=$('#pn-'+b.id);if(pn)pn.value=v}}
+    else{b.pageNow=b.pages>0?Math.min(v,b.pages):v;if(b.pages>0&&v>b.pages)t.value=b.pageNow}
+    refreshScore(b);save();chrome()}
+  else if(t.id==='q'){ui.q=t.value;renderBookList()}
+});
+document.addEventListener('change',e=>{
+  const dm=/^(ds|m1|m2)-(book-\d)$/.exec(e.target.id||'');
+  if(dm){const b=book(dm[2]);b[{ds:'start',m1:'meet1',m2:'meet2'}[dm[1]]]=e.target.value;save();refreshScore(b);toast('Data salva')}
+  if(e.target.id==='pf'){ui.p=e.target.value;renderBookList()}
+});
+
+/* ===================== início ===================== */
+tickCountdown();setInterval(tickCountdown,20000);
+renderView();
+const client=supabase.createClient("https://wkubjtnwipqlrynauvpa.supabase.co","sb_publishable_H0O-YMO7H7QA-dZIQbZnJQ_AdaCXWtb");
+client.auth.getSession().then(({data})=>{if(!data.session){window.location.href="login.html";return}document.body.style.visibility="visible"});
+</script>
+</body>
+</html>
