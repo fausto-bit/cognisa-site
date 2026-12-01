@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../../img/favicon.jpg">
+<title>Falar Bem para Tratar Melhor — Painel Cognisa</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+  :root{
+    --teal:#1F3B36; --teal-light:#2C5048; --gold:#B8915A; --gold-soft:#D9BD93;
+    --gold-ink:#7D5F30; --ivory:#F4F1EA; --ink:#1A1A17; --muted:#5F5B52; --alert:#A84B3A; --line:#DDD6C7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55;}
+  a{color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+  header.top{background:var(--teal);color:var(--ivory);padding:14px 16px 22px;}
+  .topbar{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);}
+  .backlink{color:var(--gold-soft);text-decoration:none;font-size:13px;font-weight:500;padding:6px 0;}
+  .backlink:hover{color:var(--ivory);}
+  .banner{max-width:960px;margin:8px auto 0;position:relative;}
+  .banner img{display:block;width:100%;height:auto;aspect-ratio:3/1;}
+  .banner h1{
+    position:absolute;left:66%;right:1%;top:50%;transform:translateY(-50%);
+    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(24px,3.9vw,38px);line-height:1.12;
+  }
+  @media (max-width:640px){
+    .banner h1{position:static;transform:none;text-align:center;margin-top:10px;font-size:28px;}
+  }
+
+  .notice{background:#fff;border:1.5px solid var(--alert);border-left:6px solid var(--alert);border-radius:6px;padding:12px 14px;margin-top:18px;font-size:13.5px;color:var(--teal);font-weight:500;}
+  .streak{margin-top:14px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+  .streak strong{color:var(--teal);}
+
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;}
+  .day{
+    min-height:56px;border:1.5px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;
+    font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0;
+  }
+  .day b{font-size:13px;}
+  .day span{font-size:11px;color:var(--muted);}
+  .day[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:var(--ivory);}
+  .day[aria-selected="true"] span{color:var(--gold-soft);}
+  .day.today{border-color:var(--gold);border-width:2.5px;}
+  .day.done span::after{content:" ✓";}
+
+  .card{background:#fff;border-radius:10px;padding:18px;margin-top:14px;box-shadow:0 1px 3px rgba(31,59,54,.08);}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;color:var(--teal);line-height:1.2;}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px;color:var(--teal);margin-bottom:8px;}
+  .kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);font-weight:700;margin:14px 0 4px;}
+  .pilula{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.4;color:var(--teal);border-left:3px solid var(--gold);padding-left:12px;}
+  .small{font-size:12.5px;color:var(--muted);}
+  .ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;}
+  .ref .flag{font-size:12px;color:var(--muted);font-style:italic;}
+  .ref button{font-size:12px;padding:5px 10px;}
+  .seal{display:inline-block;margin-top:10px;font-size:12px;color:var(--gold-ink);border:1px dashed var(--gold);border-radius:20px;padding:3px 10px;}
+
+  button{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:10px 18px;border-radius:8px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;min-height:40px;}
+  .ref button{min-height:32px;}
+  button.pri{background:var(--teal);color:var(--ivory);}
+  button:disabled{opacity:.45;cursor:default;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+
+  .clock{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:56px;line-height:1;color:var(--teal);font-variant-numeric:lining-nums tabular-nums;margin-bottom:12px;}
+  .status{font-size:13.5px;margin-top:10px;color:var(--teal);min-height:1.2em;}
+  .status.error{color:var(--alert);font-weight:500;}
+  audio{width:100%;margin-top:12px;}
+
+  label.lbl{display:block;margin-bottom:6px;}
+  textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:#FBFAF7;color:var(--ink);resize:vertical;min-height:170px;}
+  .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;}
+
+  fieldset{border:0;}
+  legend{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px;color:var(--teal);margin-bottom:6px;}
+  label.chk{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px;}
+  label.chk input{width:20px;height:20px;accent-color:var(--teal);flex-shrink:0;}
+  .done-row{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;}
+
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:40px;padding-top:18px;border-top:1px solid var(--line);}
+  footer .mote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--teal);margin-bottom:8px;}
+</style>
+</head>
+<body style="visibility:hidden">
+
+<header class="top">
+  <div class="topbar">
+    <div class="eyebrow">Cognisa · Estudo</div>
+    <a class="backlink" href="../index.html">← Painel</a>
+  </div>
+  <div class="banner">
+    <img src="../../img/estudo/banner-falar-bem.png" alt="" width="1200" height="400">
+    <h1>Falar Bem para Tratar Melhor</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice">Não escreva nome nem dados identificáveis de pacientes neste caderno.</p>
+
+  <div class="streak">
+    <span id="streak" role="status"></span>
+    <span class="small">Treino diário de 15 minutos</span>
+  </div>
+
+  <div class="days" id="days" role="tablist" aria-label="Dias da semana"></div>
+
+  <div id="panel" role="tabpanel" tabindex="-1">
+    <section class="card" aria-labelledby="dayTitle">
+      <div class="small" id="dayDate"></div>
+      <h2 id="dayTitle"></h2>
+      <div id="refs"></div>
+      <div class="kicker">Pílula (paráfrase)</div>
+      <p class="pilula" id="pilula"></p>
+      <div class="kicker">Ponte com a medicina</div>
+      <p id="ponte"></p>
+      <div class="kicker">Exercício de 15 minutos</div>
+      <p id="exercicio"></p>
+      <span class="seal" id="seal">escrita autoral: a partir da fase 3 do plano</span>
+    </section>
+
+    <section class="card" aria-labelledby="tTitle">
+      <h3 id="tTitle">Timer</h3>
+      <div class="clock" id="clock" role="timer">15:00</div>
+      <div class="row">
+        <button type="button" class="pri" id="tStart">Iniciar</button>
+        <button type="button" id="tReset">Zerar</button>
+      </div>
+      <div class="status" id="tStatus" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="rTitle">
+      <h3 id="rTitle">Gravador de voz</h3>
+      <p class="small">O áudio fica só na memória deste navegador, não é enviado a lugar nenhum e some ao fechar a página.</p>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="pri" id="rStart">Gravar</button>
+        <button type="button" id="rStop" disabled>Parar</button>
+        <button type="button" id="rDiscard" disabled>Descartar</button>
+      </div>
+      <audio id="player" controls hidden></audio>
+      <div class="status" id="rStatus" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3><label for="notes">Caderno do dia</label></h3>
+      <textarea id="notes" placeholder="Resumo, observações do treino…"></textarea>
+      <div class="meta">
+        <span class="small" id="count"></span>
+        <span class="small" id="saved" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <fieldset>
+        <legend>Autoavaliação</legend>
+        <div id="checks"></div>
+        <label class="chk done-row"><input type="checkbox" id="done"><strong>Treino deste dia concluído</strong></label>
+      </fieldset>
+    </section>
+  </div>
+
+  <div class="row" style="margin-top:16px;justify-content:center;">
+    <button type="button" id="export">Exportar caderno (.md)</button>
+  </div>
+  <p class="small" style="text-align:center;margin-top:8px;">O progresso fica salvo apenas neste navegador.</p>
+
+  <footer>
+    <div class="mote">Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente.</div>
+    Dr. Fausto Azambuja Machado · CRM-MG 39.242 · RQE Geriatria 15.603 · RQE Clínica Médica 15.602
+  </footer>
+</main>
+
+<script src="falar-bem-dados.js"></script>
+<script>
+(() => {
+  const D = window.FALAR_BEM_DADOS;
+  const KEY = 'cognisa.falarbem.v1';
+  const $ = id => document.getElementById(id);
+
+  /* ---------- datas no fuso de São Paulo ---------- */
+  const spDate = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  const toUTC = iso => new Date(iso + 'T12:00:00Z');
+  const addDays = (iso, n) => { const d = toUTC(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+  const weekIndex = iso => (toUTC(iso).getUTCDay() + 6) % 7;
+  const br = iso => iso.split('-').reverse().join('/');
+
+  let today = spDate();
+  let monday = addDays(today, -weekIndex(today));
+  let selected = weekIndex(today);
+
+  /* ---------- armazenamento ---------- */
+  const empty = () => ({versao:1, registros:{}, conferidas:{}});
+  let storageOk = true;
+  let state = empty();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p.registros === 'object') state = Object.assign(empty(), p);
+    }
+  } catch (e) { storageOk = false; }
+
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
+    catch (e) { storageOk = false; }
+    $('saved').textContent = storageOk ? 'Salvo neste navegador' : 'Não foi possível salvar. Exporte o caderno antes de sair.';
+  }
+
+  const dateOf = i => addDays(monday, i);
+  const peek = iso => state.registros[iso] || {data:iso, diaConcluido:false, notas:'', checklist:{}};
+  function record(iso){
+    if (!state.registros[iso]) state.registros[iso] = {data:iso, diaConcluido:false, notas:'', checklist:{}};
+    return state.registros[iso];
+  }
+
+  /* ---------- constância ---------- */
+  function streak(){
+    let d = peek(today).diaConcluido ? today : addDays(today, -1);
+    let n = 0;
+    while (peek(d).diaConcluido) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  /* ---------- desenho ---------- */
+  function renderDays(){
+    const box = $('days');
+    box.innerHTML = '';
+    D.dias.forEach((dia, i) => {
+      const iso = dateOf(i);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'tab-' + dia.id;
+      b.className = 'day' + (iso === today ? ' today' : '') + (peek(iso).diaConcluido ? ' done' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === selected);
+      b.setAttribute('aria-controls', 'panel');
+      b.setAttribute('aria-label', `${dia.nome}, ${br(iso)}${iso === today ? ', hoje' : ''}${peek(iso).diaConcluido ? ', concluído' : ''}`);
+      b.tabIndex = i === selected ? 0 : -1;
+      b.innerHTML = `<b>${dia.curto}</b><span>${iso.slice(8)}/${iso.slice(5,7)}</span>`;
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', e => {
+        const move = {ArrowRight:1, ArrowLeft:-1}[e.key];
+        if (!move) return;
+        e.preventDefault();
+        select((i + move + 7) % 7);
+        $('tab-' + D.dias[selected].id).focus();
+      });
+      box.appendChild(b);
+    });
+    const n = streak();
+    $('streak').innerHTML = `Constância: <strong>${n} ${n === 1 ? 'dia seguido' : 'dias seguidos'}</strong>`;
+  }
+
+  function renderRefs(dia){
+    const box = $('refs');
+    box.innerHTML = '';
+    dia.referencias.forEach(ref => {
+      const ok = ref.id in state.conferidas ? state.conferidas[ref.id] : ref.verificada;
+      const line = document.createElement('div');
+      line.className = 'ref';
+      const name = document.createElement('span');
+      name.textContent = 'Quintiliano, ' + ref.rotulo;
+      const flag = document.createElement('span');
+      flag.className = 'flag';
+      flag.textContent = ok ? 'conferida' : 'referência a conferir';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = ok ? 'Desmarcar' : 'Marcar como conferida';
+      btn.setAttribute('aria-label', `${btn.textContent}: ${ref.rotulo}`);
+      btn.addEventListener('click', () => { state.conferidas[ref.id] = !ok; persist(); renderRefs(dia); });
+      line.append(name, flag, btn);
+      box.appendChild(line);
+    });
+  }
+
+  const words = t => (t.trim().match(/\S+/g) || []).length;
+  const countText = t => { const n = words(t); $('count').textContent = `${n} ${n === 1 ? 'palavra' : 'palavras'}`; };
+
+  function renderDay(){
+    const dia = D.dias[selected];
+    const iso = dateOf(selected);
+    const rec = peek(iso);
+    $('panel').setAttribute('aria-labelledby', 'tab-' + dia.id);
+    $('dayDate').textContent = `${dia.nome}, ${br(iso)}${iso === today ? ' · hoje' : ''}`;
+    $('dayTitle').textContent = dia.pilar;
+    renderRefs(dia);
+    $('pilula').textContent = dia.pilula;
+    $('ponte').textContent = dia.ponte;
+    $('exercicio').textContent = dia.exercicio;
+    $('seal').hidden = !dia.escritaAutoral;
+    $('notes').value = rec.notas;
+    countText(rec.notas);
+    $('saved').textContent = storageOk ? '' : 'O navegador bloqueou o salvamento. Exporte o caderno antes de sair.';
+    const checks = $('checks');
+    checks.innerHTML = '';
+    D.checklist.forEach(item => {
+      const l = document.createElement('label');
+      l.className = 'chk';
+      const c = document.createElement('input');
+      c.type = 'checkbox';
+      c.checked = !!rec.checklist[item.id];
+      c.addEventListener('change', () => { record(dateOf(selected)).checklist[item.id] = c.checked; persist(); });
+      l.append(c, document.createTextNode(item.rotulo));
+      checks.appendChild(l);
+    });
+    $('done').checked = rec.diaConcluido;
+  }
+
+  function select(i){ selected = i; renderDays(); renderDay(); }
+
+  $('notes').addEventListener('input', e => { record(dateOf(selected)).notas = e.target.value; countText(e.target.value); persist(); });
+  $('done').addEventListener('change', e => { record(dateOf(selected)).diaConcluido = e.target.checked; persist(); renderDays(); });
+
+  /* Se a página ficar aberta de um dia para o outro, acompanha a nova data. */
+  document.addEventListener('visibilitychange', () => {
+    const now = spDate();
+    if (document.visibilityState !== 'visible' || now === today) return;
+    today = now;
+    monday = addDays(today, -weekIndex(today));
+    select(weekIndex(today));
+  });
+
+  /* ---------- timer ---------- */
+  const TOTAL = 15 * 60;
+  let left = TOTAL, end = 0, ticking = null, audioCtx = null;
+
+  function drawClock(){
+    $('clock').textContent = `${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+    $('tStart').textContent = ticking ? 'Pausar' : (left > 0 && left < TOTAL ? 'Retomar' : 'Iniciar');
+  }
+  function chime(){
+    if (!audioCtx) return;
+    try {
+      [0, .35].forEach((delay, i) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + delay;
+        o.type = 'sine';
+        o.frequency.value = i ? 784 : 587;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + .03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + .9);
+        o.connect(g).connect(audioCtx.destination);
+        o.start(t);
+        o.stop(t + 1);
+      });
+    } catch (e) {}
+  }
+  function tick(){
+    left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    if (left === 0) {
+      clearInterval(ticking);
+      ticking = null;
+      chime();
+      $('tStatus').textContent = 'Os 15 minutos terminaram.';
+    }
+    drawClock();
+  }
+  $('tStart').addEventListener('click', () => {
+    if (ticking) {
+      tick();
+      clearInterval(ticking);
+      ticking = null;
+    } else {
+      if (left === 0) left = TOTAL;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx.resume();
+      } catch (e) {}
+      end = Date.now() + left * 1000;
+      ticking = setInterval(tick, 250);
+      $('tStatus').textContent = '';
+    }
+    drawClock();
+  });
+  $('tReset').addEventListener('click', () => {
+    clearInterval(ticking);
+    ticking = null;
+    left = TOTAL;
+    $('tStatus').textContent = '';
+    drawClock();
+  });
+
+  /* ---------- gravador ---------- */
+  let recorder = null, stream = null, url = null;
+
+  function rMessage(text, error){
+    $('rStatus').textContent = text;
+    $('rStatus').classList.toggle('error', !!error);
+  }
+  function releaseMic(){ if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+  function discard(){
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    $('player').pause();
+    $('player').removeAttribute('src');
+    $('player').load();
+    $('player').hidden = true;
+    $('rDiscard').disabled = true;
+  }
+  function micError(err){
+    const name = err && err.name;
+    if (name === 'NotAllowedError' || name === 'SecurityError')
+      return 'O microfone foi bloqueado. Toque no cadeado ao lado do endereço, permita o microfone para este site e tente de novo.';
+    if (name === 'NotFoundError') return 'Nenhum microfone foi encontrado neste aparelho.';
+    if (name === 'NotReadableError') return 'O microfone está sendo usado por outro programa. Feche-o e tente de novo.';
+    return 'Não foi possível iniciar a gravação.';
+  }
+
+  $('rStart').addEventListener('click', async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      rMessage('Este navegador não permite gravar áudio nesta página.', true);
+      return;
+    }
+    $('rStart').disabled = true;
+    rMessage('Aguardando a permissão do microfone…');
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const chunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        releaseMic();
+        $('rStart').disabled = false;
+        $('rStop').disabled = true;
+        if (!chunks.length) { rMessage('A gravação saiu vazia. Tente de novo.', true); return; }
+        url = URL.createObjectURL(new Blob(chunks, {type: recorder.mimeType}));
+        $('player').src = url;
+        $('player').hidden = false;
+        $('rDiscard').disabled = false;
+        rMessage('Gravação pronta. Ouça acima ou descarte.');
+      };
+      discard();
+      recorder.start();
+      $('rStop').disabled = false;
+      rMessage('Gravando…');
+    } catch (err) {
+      releaseMic();
+      $('rStart').disabled = false;
+      rMessage(micError(err), true);
+    }
+  });
+  $('rStop').addEventListener('click', () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); });
+  $('rDiscard').addEventListener('click', () => { discard(); rMessage('Gravação descartada.'); });
+
+  /* ---------- exportação ---------- */
+  function toMarkdown(){
+    const out = ['# Caderno — Falar Bem para Tratar Melhor', '', D.obra, '', `Exportado em ${br(today)}.`, ''];
+    const dates = Object.keys(state.registros).sort().filter(k => {
+      const r = state.registros[k];
+      return r.diaConcluido || r.notas.trim() || Object.values(r.checklist).some(Boolean);
+    });
+    if (!dates.length) out.push('Nenhum registro ainda.');
+    dates.forEach(k => {
+      const r = state.registros[k], dia = D.dias[weekIndex(k)];
+      out.push(`## ${br(k)} — ${dia.nome}: ${dia.pilar}`, '');
+      out.push('Referência: ' + dia.referencias.map(f => {
+        const ok = f.id in state.conferidas ? state.conferidas[f.id] : f.verificada;
+        return f.rotulo + (ok ? '' : ' (a conferir)');
+      }).join('; '), '');
+      out.push(`Treino concluído: ${r.diaConcluido ? 'sim' : 'não'}`, '');
+      D.checklist.forEach(c => out.push(`- [${r.checklist[c.id] ? 'x' : ' '}] ${c.rotulo}`));
+      out.push('');
+      if (r.notas.trim()) out.push('### Anotações', '', r.notas.trim(), '');
+    });
+    return out.join('\n');
+  }
+  $('export').addEventListener('click', () => {
+    const href = URL.createObjectURL(new Blob([toMarkdown()], {type:'text/markdown;charset=utf-8'}));
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = `caderno-falar-bem-${today}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
+
+  renderDays();
+  renderDay();
+  drawClock();
+})();
+
+const client = supabase.createClient("https://wkubjtnwipqlrynauvpa.supabase.co", "sb_publishable_H0O-YMO7H7QA-dZIQbZnJQ_AdaCXWtb");
+client.auth.getSession().then(({data}) => {
+  if (!data.session) { window.location.href = "../login.html"; return; }
+  document.body.style.visibility = "visible";
+});
+</script>
+</body>
+</html>
