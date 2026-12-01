@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../img/favicon.jpg">
+<title>Estudo — Painel Cognisa</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+  :root{
+    --teal:#1F3B36; --teal-light:#2C5048; --gold:#B8915A; --gold-soft:#D9BD93;
+    --ivory:#F4F1EA; --ink:#1A1A17; --muted:#5F5B52; --alert:#A84B3A; --line:#DDD6C7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+  header.top{
+    background:var(--teal);color:var(--ivory);
+    padding:28px 24px;display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;
+  }
+  header.top h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;}
+  header.top .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:4px;}
+  .panelnav{display:flex;flex-wrap:wrap;gap:8px 18px;}
+  .panelnav a{
+    color:var(--gold-soft);text-decoration:none;font-size:13.5px;font-weight:500;
+    padding-bottom:3px;border-bottom:2px solid transparent;
+  }
+  .panelnav a:hover{color:var(--ivory);}
+  .panelnav a.active{color:var(--ivory);border-bottom-color:var(--gold);}
+  #logoutBtn{
+    background:transparent;border:1.5px solid var(--gold-soft);color:var(--ivory);
+    padding:8px 16px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;
+    cursor:pointer;
+  }
+  #logoutBtn:hover{background:rgba(255,255,255,.08);}
+
+  .studycard{
+    display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:center;
+    background:#fff;border:1.5px solid transparent;border-radius:12px;padding:20px 22px;margin-top:20px;
+    box-shadow:0 1px 3px rgba(31,59,54,.08);text-decoration:none;color:var(--ink);
+  }
+  .studycard:hover{border-color:var(--gold);}
+  .studycard h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:23px;color:var(--teal);line-height:1.2;margin-bottom:4px;}
+  .studycard p{font-size:13.5px;color:var(--muted);}
+  .seal{
+    width:72px;height:72px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;
+    border:3px solid var(--gold);color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;
+  }
+  img.seal{border:0;object-fit:cover;}
+  .notice{background:#fff;border:1.5px solid var(--alert);border-left:6px solid var(--alert);border-radius:6px;padding:12px 14px;margin-top:24px;font-size:13.5px;color:var(--teal);font-weight:500;}
+  .small{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  @media (max-width:460px){
+    .wrap{padding:0 16px 64px;}
+    .studycard{grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px;}
+    .seal{width:52px;height:52px;font-size:25px;border-width:2px;}
+  }
+</style>
+</head>
+<body style="visibility:hidden">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Cognisa · Área privada</div>
+    <h1>Estudo</h1>
+  </div>
+  <nav class="panelnav">
+    <a href="index.html">Painel</a>
+    <a href="roteiro.html">Roteiro de Atendimento</a>
+    <a href="prontuario.html">Prontuário</a>
+    <a href="escalas.html">Escalas Médicos</a>
+    <a href="completude.html">Completude</a>
+    <a href="estudo.html" class="active" aria-current="page">Estudo</a>
+  </nav>
+  <button id="logoutBtn">Sair</button>
+</header>
+
+<div class="wrap">
+  <p class="notice">Área de estudo: não registre nome nem dados identificáveis de pacientes.</p>
+
+  <a class="studycard" href="estudo/leitura.html">
+    <img class="seal" src="../img/estudo/icone-didascalicon-teal-512.png" alt="" width="72" height="72">
+    <div>
+      <h2>Caderno de Leitura</h2>
+      <p>Rotina diária, trilhas, revisões, escrita da semana e florilégio.</p>
+    </div>
+  </a>
+
+  <a class="studycard" href="estudo/falar-bem.html">
+    <span class="seal" aria-hidden="true">Q</span>
+    <div>
+      <h2>Falar Bem para Tratar Melhor</h2>
+      <p>Treino diário de 15 minutos a partir de Quintiliano.</p>
+    </div>
+  </a>
+
+  <a class="studycard" href="diario.html">
+    <span class="seal" aria-hidden="true">A</span>
+    <div>
+      <h2>Diário da Travessia — Antes do Colapso</h2>
+      <p>Instituto AEGIS · Clube de Leitura 2027.</p>
+    </div>
+  </a>
+
+  <p class="small">As anotações destas três páginas ficam salvas apenas no navegador em que foram escritas. Cada uma tem o próprio backup ou exportação.</p>
+</div>
+
+<script>
+  const client = supabase.createClient("https://wkubjtnwipqlrynauvpa.supabase.co", "sb_publishable_H0O-YMO7H7QA-dZIQbZnJQ_AdaCXWtb");
+
+  client.auth.getSession().then(({data}) => {
+    if (!data.session) { window.location.href = "login.html"; return; }
+    document.body.style.visibility = "visible";
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await client.auth.signOut();
+    window.location.href = "login.html";
+  });
+</script>
+
+</body>
+</html>
