@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../../img/favicon.jpg">
+<title>Caderno de Leitura — Painel Cognisa</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Caderno de Leitura — Cognisa">
+<meta property="og:image" content="https://cognisa.med.br/img/estudo/capa-caderno-leitura-teal.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+  :root{
+    --teal:#1F3B36; --teal-light:#2C5048; --gold:#B8915A; --gold-soft:#D9BD93;
+    --gold-ink:#7D5F30; --ivory:#F4F1EA; --ink:#1A1A17; --muted:#5F5B52; --alert:#A84B3A; --ok:#3F6B4F; --line:#DDD6C7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55;overflow-wrap:break-word;}
+  a{color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  [hidden]{display:none!important;}
+
+  header.top{background:var(--teal);color:var(--ivory);padding:14px 16px 22px;text-align:center;}
+  .topbar{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);}
+  .backlink{color:var(--gold-soft);text-decoration:none;font-size:13px;font-weight:500;padding:6px 0;}
+  .backlink:hover{color:var(--ivory);}
+  header.top img{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:1200/630;margin:6px auto 0;}
+  header.top h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(28px,6vw,38px);line-height:1.15;}
+
+  .notice{background:#fff;border:1.5px solid var(--alert);border-left:6px solid var(--alert);border-radius:6px;padding:12px 14px;margin-top:18px;font-size:13.5px;color:var(--teal);font-weight:500;}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  nav.tabs a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:var(--teal);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;}
+  nav.tabs a[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:var(--ivory);}
+
+  h2{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:28px;color:var(--teal);line-height:1.2;margin-top:22px;}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:21px;color:var(--teal);line-height:1.25;margin-bottom:8px;}
+  .sec{margin-top:26px;}
+  .card{background:#fff;border-radius:10px;padding:18px;margin-top:12px;box-shadow:0 1px 3px rgba(31,59,54,.08);}
+  .card.dim{opacity:.72;}
+  .small{font-size:12.5px;color:var(--muted);}
+  .warn{color:var(--alert);font-weight:500;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .between{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;}
+  .mt{margin-top:10px;}
+
+  button,.btn{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:9px 16px;border-radius:8px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+  button.pri,.btn.pri{background:var(--teal);color:var(--ivory);}
+  button.mini{font-size:12px;padding:4px 10px;min-height:32px;}
+  button.danger{border-color:var(--alert);color:var(--alert);}
+  button[aria-pressed="true"]{background:var(--teal);color:var(--ivory);}
+  button:disabled{opacity:.45;cursor:default;}
+
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:5px;}
+  input[type=text],input[type=date],input[type=search],select,textarea{width:100%;font-family:'DM Sans',sans-serif;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:#FBFAF7;color:var(--ink);}
+  textarea{resize:vertical;min-height:110px;}
+  textarea.big{min-height:260px;}
+  textarea:disabled{opacity:.55;}
+  label.chk{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);text-transform:none;letter-spacing:0;margin:0;}
+  label.chk input{width:20px;height:20px;accent-color:var(--teal);flex-shrink:0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:460px){.grid2{grid-template-columns:1fr;}}
+
+  .track{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;}
+  .icon{width:72px;height:72px;border-radius:50%;display:block;object-fit:cover;background:var(--teal);}
+  span.icon{display:flex;align-items:center;justify-content:center;border:3px solid var(--gold);color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:36px;}
+  @media (max-width:460px){
+    nav.tabs{gap:4px;}
+    nav.tabs a{font-size:13px;padding:9px 4px;}
+    .track{grid-template-columns:52px minmax(0,1fr);gap:12px;}
+    .icon{width:52px;height:52px;}
+    span.icon{font-size:26px;border-width:2px;}
+  }
+  .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px;}
+  .bar i{display:block;height:100%;background:var(--teal);}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold-ink);border:1px dashed var(--gold);border-radius:20px;padding:2px 9px;}
+  .status{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--line);color:var(--ink);white-space:nowrap;}
+  .status.lendo{background:#F0DFC0;}
+  .status.concluida{background:var(--ok);color:#fff;}
+  ul.list{list-style:none;}
+  ul.list li{border-bottom:1px solid #eee6d6;padding:10px 0;}
+  ul.list li:last-child{border-bottom:0;}
+  .unitlink{font-weight:700;color:var(--teal);}
+  .flag{font-size:12px;font-style:italic;color:var(--muted);}
+  .quote{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.4;color:var(--teal);white-space:pre-wrap;}
+  .pre{white-space:pre-wrap;}
+
+  .clock{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:60px;line-height:1;color:var(--teal);font-variant-numeric:lining-nums tabular-nums;margin:6px 0 12px;}
+  ol.blocks{list-style:none;}
+  ol.blocks li{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:6px;}
+  ol.blocks li.now{border-color:var(--teal);border-width:2.5px;background:#F7F4EC;}
+  ol.blocks li.past{opacity:.6;}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .days button{padding:4px 0;flex-direction:column;font-size:12px;min-height:52px;border-color:var(--line);}
+  .days button[aria-pressed="true"]{border-color:var(--teal);}
+
+  .toast{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:0 auto;background:var(--teal);color:var(--ivory);border:2px solid var(--gold);border-radius:10px;padding:12px 16px;font-weight:700;text-align:center;z-index:5;}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:40px;padding-top:18px;border-top:1px solid var(--line);}
+  footer .mote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--teal);margin-bottom:8px;}
+</style>
+</head>
+<body style="visibility:hidden">
+
+<header class="top">
+  <div class="topbar">
+    <div class="eyebrow">Cognisa · Estudo · Trivium</div>
+    <a class="backlink" href="../index.html">← Painel</a>
+  </div>
+  <img src="../../img/estudo/capa-caderno-leitura.png" alt="" width="1200" height="630">
+  <h1>Caderno de Leitura</h1>
+</header>
+
+<div class="wrap">
+  <p class="notice">Não registre nome nem dados identificáveis de pacientes neste caderno.</p>
+  <p class="notice" id="storageWarn" hidden>Não foi possível salvar neste navegador. Exporte o backup antes de sair.</p>
+  <nav class="tabs" aria-label="Seções do caderno">
+    <a href="#inicio" data-tab="inicio">Início</a>
+    <a href="#rotina" data-tab="rotina">Rotina</a>
+    <a href="#camoes" data-tab="camoes">Camões</a>
+    <a href="#escrita" data-tab="escrita">Escrita</a>
+    <a href="#florilegio" data-tab="florilegio">Florilégio</a>
+  </nav>
+
+  <main id="view"></main>
+
+  <p class="small mt" style="text-align:center;margin-top:24px;">Tudo fica salvo apenas neste navegador. Faça backup em Início.</p>
+  <footer>
+    <div class="mote">Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente.</div>
+    Dr. Fausto Azambuja Machado · CRM-MG 39.242 · RQE Geriatria 15.603 · RQE Clínica Médica 15.602
+  </footer>
+</div>
+<div class="toast" id="aviso" role="status" hidden></div>
+
+<script src="leitura-dados.js"></script>
+<script>
+(() => {
+const D = window.LEITURA_DADOS;
+const KEY = 'cognisa.leitura.v1';
+const REVISOES = [1, 7, 30];
+const TIPOS = {maxima:'Máxima / citação', definicao:'Definição', duvida:'Dúvida'};
+const STATUS = {nao:'Não iniciada', lendo:'Lendo', concluida:'Concluída'};
+const ESCRITA = {
+  resumo:{titulo:'Resumo fiel de sábado', campo:'resumo', ajuda:'Uma página sobre o que foi lido, sem opinião.'},
+  comentario_curto:{titulo:'Comentário curto', campo:'comentario', ajuda:'Até 5 linhas.'},
+  composicao:{titulo:'Composição', campo:'composicao', ajuda:'Composição própria.'}
+};
+const DIAS = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+
+/* ---------- datas (fuso de São Paulo) ---------- */
+const spDate = () => new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+const toUTC = iso => new Date(iso + 'T12:00:00Z');
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(toUTC(s));
+const addDays = (iso, n) => { const d = toUTC(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const diffDays = (a, b) => Math.round((toUTC(b) - toUTC(a)) / 864e5);
+const weekIndex = iso => (toUTC(iso).getUTCDay() + 6) % 7;
+const mondayOf = iso => addDays(iso, -weekIndex(iso));
+const br = iso => iso ? iso.split('-').reverse().join('/') : '';
+let today = spDate();
+
+/* ---------- lógica de semana e fase ---------- */
+function semanaDoPlano(inicio, hoje){
+  if (!isDate(inicio)) return null;
+  const d = diffDays(inicio, hoje);
+  return d < 0 ? 0 : Math.floor(d / 7) + 1;
+}
+function situacao(semana){
+  if (semana === null) return {tipo:'sem-data', fase:D.fases[0]};
+  if (semana === 0) return {tipo:'antes', fase:D.fases[0]};
+  const f = D.fases.find(f => semana >= f.semanas[0] && semana <= f.semanas[1]);
+  return f ? {tipo:'em', fase:f} : {tipo:'concluido', fase:D.fases[D.fases.length - 1]};
+}
+
+/* ---------- armazenamento ---------- */
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const str = v => typeof v === 'string' ? v : '';
+const empty = () => ({versao:1, inicioPlano:'', unidades:{}, estrutura:{}, entradas:[], conferidas:{}, ultimo:{}, estrofes:{}, escrita:{}, liberados:{}, rotina:{}});
+
+function normalize(p){
+  const s = empty();
+  if (!isObj(p)) return s;
+  if (isDate(p.inicioPlano)) s.inicioPlano = p.inicioPlano;
+  ['conferidas','ultimo','liberados','rotina'].forEach(k => { if (isObj(p[k])) s[k] = p[k]; });
+  ['estrofes','escrita'].forEach(k => {
+    if (isObj(p[k])) Object.keys(p[k]).forEach(w => { if (isDate(w) && isObj(p[k][w])) s[k][w] = p[k][w]; });
+  });
+  Object.values(s.estrofes).forEach(e => { if (!isObj(e.recitacoes)) e.recitacoes = {}; });
+  if (isObj(p.unidades)) Object.keys(p.unidades).forEach(id => {
+    const u = p.unidades[id];
+    if (!isObj(u)) return;
+    s.unidades[id] = {
+      status: u.status in STATUS ? u.status : 'nao',
+      inicio: isDate(u.inicio) ? u.inicio : '', fim: isDate(u.fim) ? u.fim : '',
+      revisoes: (Array.isArray(u.revisoes) ? u.revisoes : []).filter(r => isObj(r) && REVISOES.includes(r.dias) && isDate(r.data))
+    };
+  });
+  if (isObj(p.estrutura)) Object.keys(p.estrutura).forEach(t => {
+    if (!Array.isArray(p.estrutura[t])) return;
+    s.estrutura[t] = p.estrutura[t].filter(u => isObj(u) && str(u.id) && str(u.titulo)).map(u => ({
+      id:u.id, titulo:u.titulo, verificada:!!u.verificada,
+      capitulos:(Array.isArray(u.capitulos) ? u.capitulos : []).filter(c => isObj(c) && str(c.id) && str(c.titulo))
+    }));
+  });
+  Object.values(s.unidades).forEach(u => {
+    u.revisoes = u.revisoes.map(r => ({dias:r.dias, data:r.data, feita:!!r.feita, feitaEm:isDate(r.feitaEm) ? r.feitaEm : '', texto:str(r.texto)}));
+  });
+  if (Array.isArray(p.entradas)) s.entradas = p.entradas.filter(e => isObj(e) && str(e.id) && str(e.texto) && e.tipo in TIPOS).map(e => ({
+    id:e.id, tipo:e.tipo, texto:e.texto, pagina:str(e.pagina), trilhaId:str(e.trilhaId), unidadeId:str(e.unidadeId),
+    unidadeTitulo:str(e.unidadeTitulo), criadoEm:isDate(e.criadoEm) ? e.criadoEm : ''
+  }));
+  return s;
+}
+
+let state = empty();
+let raw = null;
+try {
+  raw = localStorage.getItem(KEY);
+  if (raw) state = normalize(JSON.parse(raw));
+} catch (e) {
+  // dado ilegível: guarda uma cópia antes que a próxima gravação o substitua
+  try { if (raw) localStorage.setItem(KEY + '.ilegivel', raw); } catch (err) {}
+}
+
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); document.getElementById('storageWarn').hidden = true; }
+  catch (e) { document.getElementById('storageWarn').hidden = false; }
+}
+
+/* ---------- consultas ---------- */
+const trilha = id => D.trilhas.find(t => t.id === id);
+const unidadesDe = id => state.estrutura[id] || trilha(id).unidades;
+const unidade = (t, u) => trilha(t) && unidadesDe(t).find(x => x.id === u);
+const peekU = id => state.unidades[id] || {status:'nao', inicio:'', fim:'', revisoes:[]};
+const getU = id => state.unidades[id] || (state.unidades[id] = {status:'nao', inicio:'', fim:'', revisoes:[]});
+const verificada = item => item.id in state.conferidas ? state.conferidas[item.id] : !!item.verificada;
+const semanaAtual = () => semanaDoPlano(state.inicioPlano, today);
+const sit = () => situacao(semanaAtual());
+const liberada = id => sit().fase.escrita.includes(id) || !!state.liberados[id];
+const novoId = p => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const palavras = t => (t.trim().match(/\S+/g) || []).length;
+const linhas = t => t.split('\n').filter(l => l.trim()).length;
+
+function continuar(tid){
+  const us = unidadesDe(tid);
+  const ultima = us.find(u => u.id === state.ultimo[tid]);
+  if (ultima && peekU(ultima.id).status !== 'concluida') return ultima;
+  const aberta = u => peekU(u.id).status !== 'concluida';
+  return us.find(u => peekU(u.id).status === 'lendo') || (ultima && us.slice(us.indexOf(ultima) + 1).find(aberta)) || us.find(aberta) || null;
+}
+// Conta dias com a rotina feita. Domingo é de revisão: soma se marcado e não interrompe a sequência se ficar em branco.
+function constancia(){
+  let d = state.rotina[today] ? today : addDays(today, -1), n = 0;
+  for (;;) {
+    if (state.rotina[d]) n++;
+    else if (weekIndex(d) !== 6) return n;
+    d = addDays(d, -1);
+  }
+}
+const textoConstancia = () => { const n = constancia(); return `Constância: ${n} ${n === 1 ? 'dia seguido' : 'dias seguidos'}`; };
+
+/* ---------- status e revisão espaçada ---------- */
+function agendar(u){
+  if (u.status !== 'concluida' || !u.fim) return;
+  REVISOES.forEach(dias => {
+    const r = u.revisoes.find(x => x.dias === dias);
+    if (!r) u.revisoes.push({dias, data:addDays(u.fim, dias), feita:false, feitaEm:'', texto:''});
+    else if (!r.feita) r.data = addDays(u.fim, dias);
+  });
+  u.revisoes.sort((a,b) => a.dias - b.dias);
+}
+function mudarStatus(id, status){
+  const u = getU(id);
+  u.status = status;
+  if (status === 'nao') { u.inicio = ''; u.fim = ''; }
+  if (status === 'lendo') { u.inicio = u.inicio || today; u.fim = ''; }
+  if (status === 'concluida') { u.inicio = u.inicio || today; u.fim = u.fim || today; agendar(u); }
+}
+function revisoesPendentes(){
+  const out = [];
+  D.trilhas.forEach(t => unidadesDe(t.id).forEach(un => {
+    const u = peekU(un.id);
+    if (u.status !== 'concluida') return;
+    u.revisoes.forEach(r => { if (!r.feita && r.data <= today) out.push({t, un, r}); });
+  }));
+  return out.sort((a,b) => a.r.data.localeCompare(b.r.data));
+}
+
+/* ---------- construção de elementos ---------- */
+function h(tag, attrs, ...kids){
+  const el = document.createElement(tag);
+  let value;
+  Object.entries(attrs || {}).forEach(([k,v]) => {
+    if (v === null || v === undefined || v === false) return;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') value = v;
+    else if (k === 'checked') el.checked = true;
+    else el.setAttribute(k, v === true ? '' : v);
+  });
+  kids.flat(Infinity).forEach(c => { if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c)); });
+  if (value !== undefined) el.value = value;
+  return el;
+}
+const campo = (rotulo, controle) => h('div', {class:'mt'}, h('label', {for:controle.id}, rotulo), controle);
+const salvarEAtualizar = () => { persist(); render(true); };
+// Campos de data disparam "change" a cada dígito: grava já, redesenha só quando a digitação para.
+let adiado = null;
+const dataValida = v => isDate(v) && v >= '2000';
+const salvarEAtualizarDepois = () => { persist(); clearTimeout(adiado); adiado = setTimeout(() => render(true), 800); };
+
+function botaoRemover(rotulo, acao, key){
+  let armado = false;
+  const b = h('button', {type:'button', class:'mini danger', 'data-key':key, 'aria-label':rotulo, onclick:() => {
+    if (armado) return acao();
+    armado = true; b.textContent = 'Confirmar remoção';
+    setTimeout(() => { armado = false; b.textContent = 'Remover'; }, 4000);
+  }}, 'Remover');
+  return b;
+}
+function conferir(item){
+  const ok = verificada(item);
+  return h('span', {class:'row'},
+    h('span', {class:'flag'}, ok ? 'conferida' : 'a conferir'),
+    h('button', {type:'button', class:'mini', 'data-key':'conf-' + item.id, 'aria-label':(ok ? 'Desmarcar conferência: ' : 'Marcar como conferida: ') + item.titulo,
+      onclick:() => { state.conferidas[item.id] = !ok; salvarEAtualizar(); }}, ok ? 'Desmarcar' : 'Conferi'));
+}
+function icone(t){
+  return t.icone
+    ? h('img', {class:'icon', src:'../../img/estudo/' + t.icone.replace('.png', '-teal-512.png'), alt:'', width:72, height:72, loading:'lazy'})
+    : h('span', {class:'icon', 'aria-hidden':'true'}, t.autor.charAt(0));
+}
+function baixar(nome, conteudo, tipo){
+  const href = URL.createObjectURL(new Blob([conteudo], {type:tipo}));
+  const a = h('a', {href, download:nome});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
+/* ---------- Início ---------- */
+let avisoBackup = '';
+function blocoPlano(){
+  const semana = semanaAtual(), s = sit(), f = s.fase;
+  const texto = {
+    'sem-data':'Informe a data de início do plano. Até lá, a página mostra a fase 1.',
+    'antes':`O plano começa em ${br(state.inicioPlano)}. A página mostra a fase 1.`,
+    'em':`Semana ${semana} · Fase ${f.fase} (semanas ${f.semanas[0]}–${f.semanas[1]})`,
+    'concluido':`Semana ${semana}: as ${f.semanas[1]} semanas do plano terminaram. A página mantém as trilhas e a escrita da fase ${f.fase}.`
+  }[s.tipo];
+  const data = h('input', {type:'date', id:'inicio', 'data-key':'inicio', value:state.inicioPlano,
+    onchange:e => { if (!dataValida(e.target.value)) return; state.inicioPlano = e.target.value; salvarEAtualizarDepois(); }});
+  return h('div', {class:'card'}, h('p', {id:'planoTexto'}, h('strong', {}, texto)), campo('Início do plano', data));
+}
+function blocoHoje(){
+  const dow = weekIndex(today);
+  const extra = dow === 5 ? 'Sábado: ' + D.rotinaSemanal.sabado + '.' : dow === 6 ? 'Domingo: ' + D.rotinaSemanal.domingo + '.' : '';
+  const total = D.rotina.reduce((a,b) => a + b.minutos, 0);
+  return h('div', {class:'card'},
+    h('div', {class:'between'}, h('strong', {}, textoConstancia()), h('span', {class:'small'}, state.rotina[today] ? 'Rotina de hoje feita ✓' : 'Rotina de hoje ainda não marcada')),
+    extra && h('p', {class:'mt'}, extra),
+    h('div', {class:'row mt'},
+      h('a', {class:'btn pri', href:'#rotina'}, `Rotina de ${total} min`),
+      dow >= 5 && h('a', {class:'btn', href:'#escrita'}, 'Resumo da semana')));
+}
+function blocoRevisoes(){
+  const lista = revisoesPendentes();
+  const box = h('section', {class:'sec'}, h('h3', {}, 'Para revisar hoje'));
+  if (!lista.length) { box.append(h('p', {class:'small'}, 'Nenhuma revisão pendente.')); return box; }
+  lista.forEach(({t, un, r}) => {
+    const id = `rev-${un.id}-${r.dias}`;
+    const conta = h('span', {class:'small'});
+    const botao = h('button', {type:'button', class:'pri', onclick:() => { r.feita = true; r.feitaEm = today; salvarEAtualizar(); }}, 'Concluir revisão');
+    const atualizar = () => {
+      const n = linhas(str(r.texto));
+      conta.textContent = `${n} de 5 linhas`;
+      conta.classList.toggle('warn', n > 5);
+      botao.disabled = !n;
+    };
+    const area = h('textarea', {id, 'data-key':id, value:str(r.texto), oninput:e => { r.texto = e.target.value; persist(); atualizar(); }});
+    atualizar();
+    box.append(h('div', {class:'card'},
+      h('a', {class:'unitlink', href:`#unidade/${t.id}/${un.id}`}, un.titulo),
+      h('p', {class:'small'}, `${t.titulo} · D+${r.dias} · ${r.data < today ? 'atrasada, era para ' + br(r.data) : 'hoje'}`),
+      campo('Reescreva de memória o essencial, em 5 linhas', area),
+      h('div', {class:'between mt'}, conta, botao)));
+  });
+  return box;
+}
+function cartaoTrilha(t, selo, futura){
+  const us = unidadesDe(t.id);
+  const feitas = us.filter(u => peekU(u.id).status === 'concluida').length;
+  const prox = futura ? null : continuar(t.id);
+  return h('article', {class:'card' + (futura ? ' dim' : ''), 'data-trilha':t.id}, h('div', {class:'track'}, icone(t), h('div', {},
+    selo && h('span', {class:'tag'}, selo),
+    h('h3', {}, t.titulo),
+    h('p', {class:'small'}, t.autor),
+    h('div', {class:'bar', role:'progressbar', 'aria-valuemin':0, 'aria-valuemax':us.length, 'aria-valuenow':feitas, 'aria-label':'Unidades concluídas'},
+      h('i', {style:`width:${us.length ? feitas / us.length * 100 : 0}%`})),
+    h('p', {class:'small'}, `${feitas} de ${us.length} unidades concluídas`),
+    !selo && t.foco && h('p', {class:'small mt'}, t.foco),
+    !selo && t.meta && h('p', {class:'small'}, 'Meta: ' + t.meta),
+    h('div', {class:'row mt'},
+      prox && h('a', {class:'btn pri', href:`#unidade/${t.id}/${prox.id}`}, 'Continuar de onde parei'),
+      h('a', {class:'btn', href:'#trilha/' + t.id}, 'Ver unidades')),
+    prox && h('p', {class:'small mt'}, 'Unidade: ' + prox.titulo))));
+}
+function blocoTrilhas(){
+  const atual = sit().fase;
+  const ativas = [], futuras = [], passadas = [];
+  D.trilhas.forEach(t => {
+    if (atual.trilhasAtivas.includes(t.id)) return ativas.push(cartaoTrilha(t));
+    const f = D.fases.find(f => f.fase > atual.fase && f.trilhasAtivas.includes(t.id));
+    if (f) futuras.push(cartaoTrilha(t, `Fase ${f.fase} · semanas ${f.semanas[0]}–${f.semanas[1]}`, true));
+    else passadas.push(cartaoTrilha(t, 'Fase anterior'));
+  });
+  const sec = (titulo, itens) => itens.length ? h('section', {class:'sec'}, h('h3', {}, titulo), itens) : null;
+  return [sec('Trilhas da fase atual', ativas), sec('Próximas fases', futuras), sec('Fases anteriores', passadas)];
+}
+function blocoBackup(){
+  let pendente = null;
+  const msg = h('p', {class:'small mt', role:'status'}, avisoBackup);
+  avisoBackup = '';
+  const confirmar = h('button', {type:'button', class:'danger mt', hidden:true, onclick:() => {
+    if (!pendente) return;
+    state = pendente; avisoBackup = 'Backup restaurado.'; salvarEAtualizar();
+  }}, 'Substituir tudo pelo backup');
+  const arquivo = h('input', {type:'file', id:'importar', accept:'.json,application/json', onchange:async e => {
+    pendente = null; confirmar.hidden = true;
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (j.app !== 'cognisa.leitura' || !isObj(j.estado)) throw 0;
+      pendente = normalize(j.estado);
+      msg.textContent = `Backup de ${br(str(j.exportadoEm))} lido: ${pendente.entradas.length} anotações. Confirme para substituir o que está neste navegador.`;
+      confirmar.hidden = false;
+    } catch (err) { msg.textContent = 'Este arquivo não é um backup do Caderno de Leitura.'; }
+  }});
+  return h('section', {class:'sec'}, h('h3', {}, 'Backup'), h('div', {class:'card'},
+    h('button', {type:'button', id:'exportarBackup', onclick:() => baixar(`caderno-leitura-backup-${today}.json`,
+      JSON.stringify({app:'cognisa.leitura', versao:1, exportadoEm:today, estado:state}, null, 2), 'application/json')}, 'Exportar backup (.json)'),
+    campo('Importar backup', arquivo), msg, confirmar));
+}
+function vInicio(){
+  return [blocoPlano(), blocoHoje(), blocoRevisoes(), blocoTrilhas(), blocoBackup(), h('p', {class:'small sec'}, D.escopo)];
+}
+
+/* ---------- Trilha ---------- */
+const gerenciando = new Set();
+function editarEstrutura(tid, fn){
+  if (!state.estrutura[tid]) state.estrutura[tid] = JSON.parse(JSON.stringify(trilha(tid).unidades));
+  fn(state.estrutura[tid]);
+  salvarEAtualizar();
+}
+function linhaRenomear(id, atual, aoSalvar, aoRemover){
+  const input = h('input', {type:'text', id:'n-' + id, value:atual, 'aria-label':'Novo nome de ' + atual});
+  return h('div', {class:'row mt'}, input,
+    h('button', {type:'button', class:'mini', 'data-key':'ren-' + id, onclick:() => { const v = input.value.trim(); if (v) aoSalvar(v); }}, 'Renomear'),
+    botaoRemover('Remover ' + atual, aoRemover, 'rm-' + id));
+}
+function formAdicionar(id, rotulo, aoAdicionar){
+  const input = h('input', {type:'text', id, 'data-key':id});
+  return h('form', {class:'card', onsubmit:e => { e.preventDefault(); const v = input.value.trim(); if (v) aoAdicionar(v); }},
+    campo(rotulo, input), h('button', {type:'submit', class:'pri mt'}, 'Adicionar'));
+}
+function botaoGerenciar(chave, rotulo){
+  const on = gerenciando.has(chave);
+  return h('button', {type:'button', class:'mini', 'data-key':'ger-' + chave, 'aria-pressed':String(on), onclick:() => { on ? gerenciando.delete(chave) : gerenciando.add(chave); render(true); }}, rotulo);
+}
+function vTrilha(tid){
+  const t = trilha(tid), us = unidadesDe(tid), edit = gerenciando.has(tid);
+  return [
+    h('p', {class:'mt'}, h('a', {href:'#inicio'}, '← Início')),
+    h('div', {class:'track mt'}, icone(t), h('div', {}, h('h2', {style:'margin-top:0'}, t.titulo), h('p', {class:'small'}, [t.autor, t.edicao].filter(Boolean).join(' · ')))),
+    t.nota && h('p', {class:'small mt'}, t.nota),
+    t.foco && h('p', {class:'small mt'}, t.foco),
+    h('div', {class:'between sec'}, h('h3', {style:'margin:0'}, 'Unidades'), botaoGerenciar(tid, 'Gerenciar unidades')),
+    h('div', {class:'card'}, us.length ? h('ul', {class:'list'}, us.map(un => {
+      const u = peekU(un.id);
+      return h('li', {},
+        h('div', {class:'between'}, h('a', {class:'unitlink', href:`#unidade/${tid}/${un.id}`}, un.titulo), h('span', {class:'status ' + u.status}, STATUS[u.status])),
+        h('div', {class:'between'}, h('span', {class:'small'}, un.capitulos.length ? `${un.capitulos.length} capítulos` : ''), conferir(un)),
+        edit && linhaRenomear(un.id, un.titulo,
+          v => editarEstrutura(tid, a => { a.find(x => x.id === un.id).titulo = v; }),
+          () => editarEstrutura(tid, a => { a.splice(a.findIndex(x => x.id === un.id), 1); })));
+    })) : h('p', {class:'small'}, 'Nenhuma unidade nesta trilha.')),
+    edit && h('p', {class:'small mt'}, 'Ao remover uma unidade, as anotações dela continuam no florilégio.'),
+    edit && formAdicionar('nova-un', 'Nova unidade', v => editarEstrutura(tid, a => a.push({id:novoId('u'), titulo:v, capitulos:[], verificada:false})))
+  ];
+}
+
+/* ---------- Unidade ---------- */
+let editando = null;
+const rascunhos = {}; // texto ainda não guardado sobrevive a redesenhos e troca de seção
+function cartaoEntrada(e, comOrigem){
+  const t = trilha(e.trilhaId), un = t && unidade(e.trilhaId, e.unidadeId);
+  return h('li', {},
+    h('div', {class:'between'}, h('span', {class:'tag'}, TIPOS[e.tipo] + (e.pagina ? ' · p. ' + e.pagina : '')), h('span', {class:'small'}, br(e.criadoEm))),
+    h('p', {class:(e.tipo === 'maxima' ? 'quote' : 'pre') + ' mt'}, e.texto),
+    comOrigem && h('p', {class:'small'}, (t ? t.titulo : 'Trilha') + ' · ', un ? h('a', {href:`#unidade/${e.trilhaId}/${e.unidadeId}`}, un.titulo) : str(e.unidadeTitulo) + ' (unidade removida)'),
+    h('div', {class:'row mt'},
+      h('button', {type:'button', class:'mini', onclick:() => {
+        if (!un) return;
+        editando = e.id;
+        const destino = `#unidade/${e.trilhaId}/${e.unidadeId}`;
+        if (location.hash === destino) render(true); else location.hash = destino;
+        setTimeout(() => { const c = document.getElementById('e-texto'); if (c) c.focus(); }, 50);
+      }, hidden:!un}, 'Editar'),
+      botaoRemover('Remover anotação', () => { state.entradas = state.entradas.filter(x => x.id !== e.id); if (editando === e.id) editando = null; salvarEAtualizar(); }, 'rm-' + e.id)));
+}
+function formEntrada(tid, un){
+  const atual = state.entradas.find(e => e.id === editando && e.unidadeId === un.id);
+  const chave = un.id + '|' + (atual ? atual.id : '');
+  const r = rascunhos[chave] || (atual ? {tipo:atual.tipo, texto:atual.texto, pagina:str(atual.pagina)} : {tipo:'maxima', texto:'', pagina:''});
+  const tipo = h('select', {id:'e-tipo', 'data-key':'e-tipo'}, Object.entries(TIPOS).map(([v,l]) => h('option', {value:v}, l)));
+  tipo.value = r.tipo;
+  const texto = h('textarea', {id:'e-texto', 'data-key':'e-texto', value:r.texto});
+  const pagina = h('input', {type:'text', id:'e-pagina', 'data-key':'e-pagina', inputmode:'numeric', value:r.pagina});
+  const boxPagina = campo('Número da página', pagina);
+  const erro = h('p', {class:'small warn mt', role:'alert'});
+  const ajustar = () => { boxPagina.hidden = tipo.value !== 'maxima'; };
+  const anotar = () => { rascunhos[chave] = {tipo:tipo.value, texto:texto.value, pagina:pagina.value}; };
+  [texto, pagina].forEach(c => c.addEventListener('input', anotar));
+  tipo.addEventListener('change', () => { ajustar(); anotar(); });
+  ajustar();
+  return h('form', {class:'card', onsubmit:ev => {
+    ev.preventDefault();
+    const tx = texto.value.trim(), pg = pagina.value.trim();
+    if (!tx) { erro.textContent = 'Escreva a anotação.'; texto.focus(); return; }
+    if (tipo.value === 'maxima' && !pg) { erro.textContent = 'Informe a página da máxima ou citação.'; pagina.focus(); return; }
+    const dados = {tipo:tipo.value, texto:tx, pagina:tipo.value === 'maxima' ? pg : '', unidadeTitulo:un.titulo};
+    if (atual) Object.assign(atual, dados);
+    else state.entradas.push(Object.assign({id:novoId('e'), trilhaId:tid, unidadeId:un.id, criadoEm:today}, dados));
+    delete rascunhos[chave];
+    editando = null;
+    state.ultimo[tid] = un.id;
+    persist(); render(false);
+  }},
+    campo('Tipo', tipo), campo('Anotação', texto), boxPagina, erro,
+    h('div', {class:'row mt'}, h('button', {type:'submit', class:'pri'}, atual ? 'Salvar alteração' : 'Guardar no caderno'),
+      atual && h('button', {type:'button', onclick:() => { delete rascunhos[chave]; editando = null; render(false); }}, 'Cancelar')));
+}
+function vUnidade(tid, uid){
+  const t = trilha(tid), un = unidade(tid, uid), u = peekU(uid), chave = tid + '/' + uid, edit = gerenciando.has(chave);
+  const dataCampo = (id, rotulo, prop) => campo(rotulo, h('input', {type:'date', id, 'data-key':id, value:u[prop], disabled:u.status === 'nao' || (prop === 'fim' && u.status !== 'concluida'),
+    onchange:e => { if (!dataValida(e.target.value)) return; const x = getU(uid); x[prop] = e.target.value; agendar(x); salvarEAtualizarDepois(); }}));
+  const caps = h('ul', {class:'list'}, un.capitulos.map(c => h('li', {},
+    h('div', {class:'between'}, h('span', {}, (c.numero ? c.numero + '. ' : '') + c.titulo), conferir(c)),
+    edit && linhaRenomear(c.id, c.titulo,
+      v => editarEstrutura(tid, a => { a.find(x => x.id === uid).capitulos.find(x => x.id === c.id).titulo = v; }),
+      () => editarEstrutura(tid, a => { const x = a.find(x => x.id === uid); x.capitulos = x.capitulos.filter(y => y.id !== c.id); })))));
+  const minhas = state.entradas.filter(e => e.unidadeId === uid).slice().reverse();
+  const revs = u.status === 'concluida' ? u.revisoes : u.revisoes.filter(r => r.feita);
+  return [
+    h('p', {class:'mt'}, h('a', {href:'#trilha/' + tid}, '← ' + t.titulo)),
+    h('h2', {}, un.titulo),
+    conferir(un),
+    h('div', {class:'card'},
+      h('div', {class:'row', role:'group', 'aria-label':'Situação da unidade'}, Object.entries(STATUS).map(([v,l]) =>
+        h('button', {type:'button', 'data-key':'st-' + v, 'aria-pressed':String(u.status === v), onclick:() => { mudarStatus(uid, v); if (v !== 'nao') state.ultimo[tid] = uid; salvarEAtualizar(); }}, l))),
+      h('div', {class:'grid2'}, dataCampo('d-inicio', 'Início', 'inicio'), dataCampo('d-fim', 'Conclusão', 'fim'))),
+    revs.length ? h('section', {class:'sec'}, h('h3', {}, 'Revisões'), h('div', {class:'card'}, h('ul', {class:'list'}, revs.map(r => h('li', {},
+      h('strong', {}, `D+${r.dias}: `), r.feita ? `feita em ${br(r.feitaEm)}` : `prevista para ${br(r.data)}`,
+      r.feita && h('p', {class:'pre small'}, r.texto)))))) : null,
+    h('section', {class:'sec'}, h('h3', {}, 'Caderno da unidade'), formEntrada(tid, un),
+      minhas.length ? h('div', {class:'card'}, h('ul', {class:'list'}, minhas.map(e => cartaoEntrada(e)))) : h('p', {class:'small mt'}, 'Nenhuma anotação ainda.')),
+    h('section', {class:'sec'}, h('div', {class:'between'}, h('h3', {style:'margin:0'}, 'Capítulos'), botaoGerenciar(chave, 'Gerenciar capítulos')),
+      un.capitulos.length ? h('div', {class:'card'}, caps) : h('p', {class:'small mt'}, 'Nenhum capítulo cadastrado.'),
+      edit && formAdicionar('novo-cap', 'Novo capítulo', v => editarEstrutura(tid, a => {
+        const x = a.find(x => x.id === uid);
+        x.capitulos.push({id:novoId('c'), numero:x.capitulos.reduce((m,c) => Math.max(m, c.numero || 0), 0) + 1, titulo:v, verificada:false});
+      })))
+  ];
+}
+
+/* ---------- Rotina ---------- */
+const dur = i => D.rotina[i].minutos * 60;
+const T = {i:0, left:dur(0), end:0, iv:null, fim:false, msg:''};
+let audioCtx = null;
+function chime(vezes){
+  if (!audioCtx) return;
+  try {
+    for (let i = 0; i < vezes; i++) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = audioCtx.currentTime + i * .4;
+      o.type = 'sine'; o.frequency.value = i % 2 ? 784 : 587;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + .03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + .9);
+      o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + 1);
+    }
+  } catch (e) {}
+}
+function parar(){ clearInterval(T.iv); T.iv = null; }
+let avisoTimer = null;
+// Troca de bloco: se a pessoa está em outra seção (ex.: escrevendo), avisa sem redesenhar a tela.
+function avisarTroca(){
+  if (location.hash.startsWith('#rotina')) return render(true);
+  const a = document.getElementById('aviso');
+  a.textContent = T.msg; a.hidden = false;
+  clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { a.hidden = true; }, 10000);
+}
+function tick(){
+  let trocou = false;
+  T.left = Math.ceil((T.end - Date.now()) / 1000);
+  while (T.left <= 0 && T.i < D.rotina.length - 1) {
+    T.i++; T.end += dur(T.i) * 1000; T.left = Math.ceil((T.end - Date.now()) / 1000); trocou = true;
+  }
+  if (T.left <= 0) {
+    parar(); T.left = 0; T.fim = true; T.msg = 'Rotina concluída. O dia foi marcado.';
+    today = spDate(); state.rotina[today] = true; persist(); chime(3); avisarTroca(); return;
+  }
+  if (trocou) { T.msg = 'Agora: ' + D.rotina[T.i].rotulo + '.'; chime(2); avisarTroca(); return; }
+  desenharRelogio();
+}
+function desenharRelogio(){
+  const c = document.getElementById('clock');
+  if (c) c.textContent = `${String(Math.floor(T.left/60)).padStart(2,'0')}:${String(T.left%60).padStart(2,'0')}`;
+}
+function iniciarPausar(){
+  if (T.iv) { tick(); parar(); }
+  else {
+    if (T.fim) zerar();
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+    T.end = Date.now() + T.left * 1000; T.iv = setInterval(tick, 250); T.msg = '';
+  }
+  render(true);
+}
+function pular(){
+  if (T.fim) return;
+  if (T.i < D.rotina.length - 1) {
+    T.i++; T.left = dur(T.i); T.end = Date.now() + T.left * 1000; T.msg = 'Bloco pulado. Agora: ' + D.rotina[T.i].rotulo + '.';
+  } else {
+    parar(); T.left = 0; T.fim = true; T.msg = 'Último bloco pulado. Marque o dia se a rotina foi feita.';
+  }
+  render(true);
+}
+function zerar(){ parar(); Object.assign(T, {i:0, left:dur(0), fim:false, msg:''}); }
+
+function referenciaEstrofe(e){
+  if (!e || !e.estrofe) return 'Nenhuma estrofe registrada nesta semana.';
+  const c = unidade('lusiadas', e.canto);
+  return `${c ? c.titulo : str(e.cantoTitulo)}, estrofe ${e.estrofe}${e.decorada ? ' · decorada' : ''}`;
+}
+function apoioBloco(b){
+  return D.trilhas.filter(t => t.rotina.includes(b.id) && sit().fase.trilhasAtivas.includes(t.id)).map(t => {
+    if (b.id === 'memorizar') return h('p', {class:'small'}, h('a', {href:'#camoes'}, referenciaEstrofe(state.estrofes[mondayOf(today)])));
+    const u = continuar(t.id);
+    return u && h('p', {class:'small'}, h('a', {href:`#unidade/${t.id}/${u.id}`}, `${t.titulo}: ${u.titulo}`));
+  });
+}
+function vRotina(){
+  const rodando = !!T.iv;
+  const comecou = T.i > 0 || T.left < dur(0);
+  const dom = weekIndex(today) === 6;
+  setTimeout(desenharRelogio);
+  return [
+    h('h2', {}, 'Rotina de hoje'),
+    dom && h('p', {class:'mt'}, 'Domingo é revisão: ' + D.rotinaSemanal.domingo + '.'),
+    h('div', {class:'card'},
+      h('p', {class:'small'}, `Bloco ${T.i + 1} de ${D.rotina.length}: ${D.rotina[T.i].rotulo}`),
+      h('div', {class:'clock', id:'clock', role:'timer'}),
+      h('div', {class:'row'},
+        h('button', {type:'button', class:'pri', 'data-key':'t-go', onclick:iniciarPausar}, rodando ? 'Pausar' : T.fim ? 'Recomeçar' : comecou ? 'Retomar' : 'Iniciar'),
+        h('button', {type:'button', 'data-key':'t-skip', disabled:T.fim, onclick:pular}, 'Pular bloco'),
+        h('button', {type:'button', 'data-key':'t-zero', onclick:() => { zerar(); render(true); }}, 'Zerar')),
+      h('p', {class:'mt', role:'status', id:'tMsg'}, T.msg)),
+    h('ol', {class:'blocks sec'}, D.rotina.map((b,i) => h('li', {class:T.fim || i < T.i ? 'past' : i === T.i ? 'now' : '', 'aria-current':i === T.i && !T.fim ? 'step' : null},
+      h('strong', {}, `${b.minutos} min · ${b.rotulo}`), apoioBloco(b)))),
+    h('div', {class:'card'},
+      h('label', {class:'chk'}, h('input', {type:'checkbox', id:'rotinaFeita', 'data-key':'feita', checked:!!state.rotina[today],
+        onchange:e => { if (e.target.checked) state.rotina[today] = true; else delete state.rotina[today]; salvarEAtualizar(); }}), 'Rotina de hoje feita'),
+      h('p', {class:'small'}, textoConstancia()))
+  ];
+}
+
+/* ---------- Camões ---------- */
+function vCamoes(){
+  const semana = mondayOf(today);
+  const cantos = unidadesDe('lusiadas');
+  const e = state.estrofes[semana] || {canto:cantos[0] ? cantos[0].id : '', estrofe:'', decorada:false, recitacoes:{}, notas:''};
+  const guardar = () => { const c = cantos.find(x => x.id === e.canto); e.cantoTitulo = c ? c.titulo : ''; state.estrofes[semana] = e; persist(); };
+  const canto = h('select', {id:'canto', 'data-key':'canto', onchange:ev => { e.canto = ev.target.value; guardar(); }}, cantos.map(c => h('option', {value:c.id}, c.titulo)));
+  canto.value = e.canto;
+  const antigas = Object.keys(state.estrofes).filter(k => k < semana).sort().reverse();
+  return [
+    h('h2', {}, 'Camões: estrofe da semana'),
+    h('p', {class:'small'}, `Semana de ${br(semana)} a ${br(addDays(semana, 6))}. Registre só a referência e as suas anotações.`),
+    h('div', {class:'card'},
+      h('div', {class:'grid2'}, campo('Canto', canto),
+        campo('Estrofe', h('input', {type:'text', id:'estrofe', inputmode:'numeric', value:str(e.estrofe), oninput:ev => { e.estrofe = ev.target.value.trim(); guardar(); }}))),
+      h('label', {class:'chk mt'}, h('input', {type:'checkbox', id:'decorada', checked:!!e.decorada, onchange:ev => { e.decorada = ev.target.checked; guardar(); }}), 'Decorada'),
+      h('label', {class:'mt'}, 'Dias de recitação'),
+      h('div', {class:'days'}, DIAS.map((nome,i) => { const d = addDays(semana, i), on = !!e.recitacoes[d];
+        return h('button', {type:'button', 'data-key':'rec-' + i, 'aria-pressed':String(on), 'aria-label':`Recitei em ${br(d)}`,
+          onclick:() => { if (on) delete e.recitacoes[d]; else e.recitacoes[d] = true; guardar(); render(true); }}, h('span', {}, nome), h('span', {}, d.slice(8))); })),
+      campo('Anotações', h('textarea', {id:'notasEstrofe', value:str(e.notas), oninput:ev => { e.notas = ev.target.value; guardar(); }}))),
+    h('section', {class:'sec'}, h('h3', {}, 'Semanas anteriores'),
+      antigas.length ? h('div', {class:'card'}, h('ul', {class:'list'}, antigas.map(k => { const a = state.estrofes[k], n = Object.keys(a.recitacoes).length;
+        return h('li', {}, h('strong', {}, referenciaEstrofe(a)), h('p', {class:'small'}, `Semana de ${br(k)} · recitada em ${n} ${n === 1 ? 'dia' : 'dias'}`),
+          h('label', {class:'chk'}, h('input', {type:'checkbox', checked:!!a.decorada, onchange:ev => { a.decorada = ev.target.checked; persist(); render(false); }}), 'Decorada'),
+          a.notas && h('p', {class:'pre small'}, a.notas)); })))
+      : h('p', {class:'small'}, 'Nenhuma ainda.'))
+  ];
+}
+
+/* ---------- Escrita ---------- */
+let semanaEscrita = '';
+function vEscrita(){
+  const atual = mondayOf(today);
+  const semanas = [...new Set([atual, ...Object.keys(state.escrita)])].sort().reverse();
+  if (!semanas.includes(semanaEscrita)) semanaEscrita = atual;
+  const rotuloSemana = k => `${br(k)} a ${br(addDays(k, 6))}${k === atual ? ' (atual)' : ''}`;
+  const sel = h('select', {id:'semana', 'data-key':'semana', onchange:e => { semanaEscrita = e.target.value; render(true); }}, semanas.map(k => h('option', {value:k}, rotuloSemana(k))));
+  sel.value = semanaEscrita;
+  return [
+    h('h2', {}, 'Escrita'),
+    campo('Semana', sel),
+    Object.entries(ESCRITA).map(([id, cfg]) => {
+      const aberto = liberada(id);
+      const naFase = sit().fase.escrita.includes(id);
+      const quando = D.fases.find(f => f.escrita.includes(id));
+      const valor = str((state.escrita[semanaEscrita] || {})[cfg.campo]);
+      const conta = h('p', {class:'small mt'});
+      const contar = v => {
+        if (id === 'comentario_curto') { const n = linhas(v); conta.textContent = `${n} de 5 linhas`; conta.classList.toggle('warn', n > 5); }
+        else { const n = palavras(v); conta.textContent = `${n} ${n === 1 ? 'palavra' : 'palavras'}`; }
+      };
+      contar(valor);
+      return h('section', {class:'card', 'data-escrita':id},
+        h('h3', {}, h('label', {for:'w-' + id, style:'font:inherit;color:inherit;text-transform:none;margin:0'}, cfg.titulo)),
+        h('p', {class:'small'}, cfg.ajuda),
+        !aberto && h('p', {class:'mt'}, `Será liberado na fase ${quando.fase}, a partir da semana ${quando.semanas[0]}.`),
+        h('textarea', {id:'w-' + id, class:'mt' + (id === 'comentario_curto' ? '' : ' big'), disabled:!aberto, value:valor, oninput:e => {
+          const w = state.escrita[semanaEscrita] || (state.escrita[semanaEscrita] = {});
+          w[cfg.campo] = e.target.value; persist(); contar(e.target.value);
+        }}),
+        conta,
+        !naFase && h('button', {type:'button', class:'mini mt', 'data-key':'lib-' + id, onclick:() => { state.liberados[id] = !state.liberados[id]; salvarEAtualizar(); }},
+          state.liberados[id] ? 'Voltar a bloquear' : 'Liberar agora'));
+    })
+  ];
+}
+
+/* ---------- Florilégio ---------- */
+const filtro = {q:'', trilha:'', tipo:''};
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function filtradas(){
+  const q = semAcento(filtro.q.trim());
+  return state.entradas.filter(e => (!filtro.trilha || e.trilhaId === filtro.trilha) && (!filtro.tipo || e.tipo === filtro.tipo) &&
+    (!q || semAcento([e.texto, e.pagina, (unidade(e.trilhaId, e.unidadeId) || {}).titulo || e.unidadeTitulo].join(' ')).includes(q))).slice().reverse();
+}
+function florilegioMd(lista){
+  const out = ['# Florilégio — Caderno de Leitura', '', `Exportado em ${br(today)}.`, ''];
+  if (!lista.length) out.push('Nenhuma anotação.');
+  D.trilhas.forEach(t => {
+    const daTrilha = lista.filter(e => e.trilhaId === t.id).reverse();
+    if (!daTrilha.length) return;
+    out.push(`## ${t.titulo} — ${t.autor}`, '');
+    [...new Set(daTrilha.map(e => e.unidadeId))].forEach(uid => {
+      const doUid = daTrilha.filter(e => e.unidadeId === uid), un = unidade(t.id, uid);
+      out.push(`### ${un ? un.titulo : str(doUid[0].unidadeTitulo)}`, '');
+      doUid.forEach(e => out.push(`- **${TIPOS[e.tipo]}**${e.pagina ? ` (p. ${e.pagina})` : ''}, ${br(e.criadoEm)}: ${e.texto.replace(/\n/g, '\n  ')}`));
+      out.push('');
+    });
+  });
+  return out.join('\n');
+}
+function vFlorilegio(){
+  const lista = h('div', {id:'florilista'});
+  const desenhar = () => {
+    const itens = filtradas();
+    lista.replaceChildren(
+      h('p', {class:'small mt', role:'status'}, `${itens.length} de ${state.entradas.length} anotações`),
+      itens.length ? h('div', {class:'card'}, h('ul', {class:'list'}, itens.map(e => cartaoEntrada(e, true))))
+        : h('p', {class:'mt'}, state.entradas.length ? 'Nada corresponde ao filtro.' : 'O florilégio está vazio. As anotações das unidades aparecem aqui.'));
+  };
+  const selecao = (id, prop, opcoes) => { const s = h('select', {id, onchange:e => { filtro[prop] = e.target.value; desenhar(); }}, opcoes.map(([v,l]) => h('option', {value:v}, l))); s.value = filtro[prop]; return s; };
+  desenhar();
+  return [
+    h('h2', {}, 'Florilégio'),
+    h('div', {class:'card'},
+      campo('Buscar', h('input', {type:'search', id:'busca', value:filtro.q, oninput:e => { filtro.q = e.target.value; desenhar(); }})),
+      h('div', {class:'grid2'},
+        campo('Trilha', selecao('f-trilha', 'trilha', [['', 'Todas'], ...D.trilhas.map(t => [t.id, t.titulo])])),
+        campo('Tipo', selecao('f-tipo', 'tipo', [['', 'Todos'], ...Object.entries(TIPOS)]))),
+      h('button', {type:'button', class:'mt', id:'exportarMd', onclick:() => baixar(`florilegio-${today}.md`, florilegioMd(filtradas()), 'text/markdown;charset=utf-8')}, 'Exportar o que está listado (.md)')),
+    lista
+  ];
+}
+
+/* ---------- navegação ---------- */
+function render(manterFoco){
+  const [aba, a, b] = location.hash.slice(1).split('/');
+  const key = manterFoco && document.activeElement && document.activeElement.dataset.key;
+  let conteudo, ativa = aba;
+  if (aba === 'trilha' && trilha(a)) conteudo = vTrilha(a);
+  else if (aba === 'unidade' && unidade(a, b)) conteudo = vUnidade(a, b);
+  else {
+    const vistas = {inicio:vInicio, rotina:vRotina, camoes:vCamoes, escrita:vEscrita, florilegio:vFlorilegio};
+    ativa = Object.prototype.hasOwnProperty.call(vistas, aba) ? aba : 'inicio';
+    conteudo = vistas[ativa]();
+  }
+  document.querySelectorAll('nav.tabs a').forEach(l => l.dataset.tab === ativa ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'));
+  const view = document.getElementById('view');
+  view.replaceChildren(...conteudo.flat(Infinity).filter(Boolean));
+  if (key) { const alvo = view.querySelector(`[data-key="${CSS.escape(key)}"]`); if (alvo) alvo.focus({preventScroll:true}); }
+}
+window.addEventListener('hashchange', () => { render(false); window.scrollTo({top:document.querySelector('nav.tabs').offsetTop - 8}); });
+document.addEventListener('visibilitychange', () => {
+  const agora = spDate();
+  if (document.visibilityState === 'visible' && agora !== today) { today = agora; render(false); }
+});
+
+window.CadernoLogica = {semanaDoPlano, situacao, addDays};
+render(false);
+})();
+
+const client = supabase.createClient("https://wkubjtnwipqlrynauvpa.supabase.co", "sb_publishable_H0O-YMO7H7QA-dZIQbZnJQ_AdaCXWtb");
+client.auth.getSession().then(({data}) => {
+  if (!data.session) { window.location.href = "../login.html"; return; }
+  document.body.style.visibility = "visible";
+});
+</script>
+</body>
+</html>
