@@ -1,12 +1,90 @@
 {
   "rewrites": [
-    { "source": "/materiais/:slug", "destination": "/materiais/:slug.html" }
+    {
+      "source": "/materiais/:slug",
+      "destination": "/materiais/:slug.html"
+    }
   ],
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.cognisa.med.br" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cognisa.med.br"
+        }
+      ],
       "destination": "https://cognisa.med.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/apolo.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/apolo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/atena.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/atena",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demeter.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/demeter",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dionisio.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dionisio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hefesto.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hefesto",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hermes.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hermes",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hestia.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hestia",
+      "destination": "/",
       "permanent": true
     }
   ]

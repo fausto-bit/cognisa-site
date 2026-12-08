@@ -2,245 +2,309 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.jpg">
-<title>Cognisa — Panteão Vital</title>
-<meta name="description" content="Ecossistema de cuidado para o envelhecimento — sete domínios (mente, força, tecnologia, nutrição, lar, uso correto da medicina e prazer com medida) com orientações práticas e formulários clínicos do Dr. Fausto Azambuja Machado, geriatra.">
+<title>Cognisa Med — Formulários, escalas e materiais em geriatria</title>
+<meta name="description" content="Formulários, escalas e materiais de orientação em geriatria, organizados por área clínica. Dr. Fausto Azambuja Machado, geriatra em Belo Horizonte.">
 <link rel="canonical" href="https://cognisa.med.br/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cognisa — Panteão Vital">
-<meta property="og:description" content="Ecossistema de cuidado para o envelhecimento — sete domínios (mente, força, tecnologia, nutrição, lar, uso correto da medicina e prazer com medida) com orientações práticas e formulários clínicos do Dr. Fausto Azambuja Machado, geriatra.">
+<meta property="og:title" content="Cognisa Med — Formulários, escalas e materiais em geriatria">
+<meta property="og:description" content="Formulários, escalas e materiais de orientação em geriatria, organizados por área clínica.">
 <meta property="og:url" content="https://cognisa.med.br/">
+<meta property="og:image" content="https://cognisa.med.br/img/og-cognisa.jpg">
 <meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F1EA;font-family:'DM Sans',system-ui,sans-serif;color:#1F3B36;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
-  a{text-decoration:none;color:inherit}
-  .nav-link{opacity:.82;letter-spacing:.04em;transition:opacity .15s}
-  .nav-link:hover{opacity:1}
-  .cta-gold{transition:background .18s,color .18s}
-  .cta-gold:hover{background:#B8915A;color:#142823}
-  .cta-line{transition:opacity .18s}
-  .cta-line:hover{opacity:.72}
-  .domain-cell{transition:background .2s}
-  .domain-cell:hover{background:#EAE4D6}
-  .domain-cell:hover .domain-enter{text-decoration:underline;text-underline-offset:3px}
-  .footer-link{opacity:.78;transition:opacity .15s}
-  .footer-link:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
-  @media (max-width:768px){.cg-domains,.cg-newsletter,.cg-footer{grid-template-columns:1fr!important;}}
+:root{--teal:#1F3B36;--teal2:#2c524b;--gold:#B8915A;--ivory:#F4F1EA;--ink:#1d2a27;--mut:#6b7a76;--line:#ddd6c8;--card:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto}
+header{background:var(--teal);color:var(--ivory);padding:18px 20px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{display:none;width:40px;height:40px}
+.brand.logo img{display:block}
+h1{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0;font-weight:600;letter-spacing:.3px}
+h1 span{color:var(--gold)}
+nav.nav{display:flex;gap:18px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+nav.nav a{text-decoration:none;opacity:.82}nav.nav a:hover{opacity:1}
+header .mote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--gold);margin:6px 0 0}
+header .intro{max-width:640px;margin:12px 0 0;font-size:15px;color:var(--ivory)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.how button{all:unset;box-sizing:border-box;display:block;background:rgba(255,255,255,.07);border:1px solid rgba(184,145,90,.35);border-radius:10px;padding:10px 12px;font-size:13px;color:#cfd8d4;cursor:pointer;transition:background .15s}
+.how button:hover,.how button:focus-visible{background:rgba(255,255,255,.14)}
+.how button:focus-visible{outline:2px solid var(--gold)}
+.how b{display:block;color:var(--ivory);font-size:14px;margin-bottom:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--ivory);border-bottom:1px solid var(--line);padding:12px 20px 0}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.search:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tab{flex:0 0 auto;border:0;background:none;font:inherit;font-weight:500;font-size:14px;color:var(--mut);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{color:var(--teal);border-color:var(--gold);font-weight:600}
+.tab small{background:var(--line);border-radius:10px;padding:1px 7px;margin-left:5px;font-size:11px;color:var(--teal)}
+main{padding:16px 20px 40px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;font:inherit;font-size:12.5px;color:var(--teal);cursor:pointer}
+.chip.on{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.lnk{margin-left:auto;font-size:12.5px;color:var(--teal2);background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--teal)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";color:var(--gold);font-size:22px;transition:transform .15s;display:inline-block}
+details[open]>summary::before{transform:rotate(90deg)}
+summary .ic{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+summary .ic img{width:30px;height:30px;display:block}
+summary .n{margin-left:auto;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--mut);font-weight:500}
+.items{padding:0 10px 10px}
+a.item{display:block;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding:11px 8px;border-radius:6px}
+a.item:hover{background:#f3eee2}
+.t{font-weight:600;font-size:15px;color:var(--ink)}
+.t .s{color:var(--gold);font-weight:600;margin-left:6px;font-size:13px}
+.t .k{font-weight:500;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.d{font-size:13.5px;color:var(--mut);margin-top:1px}
+.tg{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+.tg i{font-style:normal;font-size:11px;color:var(--teal2);background:#ece6d6;border-radius:8px;padding:1px 7px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+.note{background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--mut);margin-bottom:14px}
+.canal{max-width:560px;margin:10px auto 50px;background:#EAE4D6;padding:34px 30px;text-align:center;border-radius:4px}
+.canal h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;margin:0 0 8px;color:var(--teal)}
+.canal p{font-size:14px;color:#5C6B64;margin:0 0 18px}
+.canal a{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);border-bottom:1px solid var(--gold);padding-bottom:4px;text-decoration:none}
+footer{background:var(--teal);color:#9CA9A2;font-size:13px;padding:44px 20px 30px}
+footer .mote2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#E3DFD3;margin:0 0 30px}
+footer .eco{text-align:center;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid rgba(244,241,234,.12)}
+footer .eco b{display:block;font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ivory)}
+footer .eco a{color:var(--gold);text-decoration:none}footer .eco a:hover{text-decoration:underline}
+footer .eco i{font-family:'Cormorant Garamond',serif;font-size:13px;color:#7C8A82}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(244,241,234,.12)}
+footer h3{margin:0 0 8px;color:var(--ivory);font-size:12.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+footer .nome{color:var(--ivory);font-size:15px;margin-bottom:6px}
+footer .cols div{line-height:1.8}
+footer .links a{display:block;text-decoration:none;opacity:.85}footer .links a:hover{opacity:1;text-decoration:underline}
+footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:12px;color:#7C8A82}
+footer .legal p{margin:0;max-width:640px}
+footer .prof{font-size:11.5px;color:#7C8A82;text-decoration:none}footer .prof:hover{text-decoration:underline}
+@media (max-width:700px){footer .cols{grid-template-columns:1fr}h1{font-size:30px}}
 </style>
 </head>
 <body>
-<div style="width:100%;min-height:100vh;background:#F4F1EA;">
-
-  <!-- NAV -->
-  <div style="width:100%;background:#1F3B36;">
-    <div style="max-width:1200px;margin:0 auto;padding:20px clamp(16px,6vw,64px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div style="color:#F4F1EA;font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.08em;">COGNISA</div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:16px 24px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#F4F1EA;">
-        <a href="#dominios" class="nav-link">Domínios</a>
-        <a href="#formularios" class="nav-link">Formulários</a>
-        <a href="materiais.html" class="nav-link">Materiais</a>
-        <a href="sobre.html" class="nav-link">Sobre</a>
-        <a href="contato.html" class="nav-link">Contato</a>
-      </div>
-    </div>
+<header><div class="wrap">
+  <div class="top">
+    <a class="brand" href="/" id="brand"><img id="logo" alt="" width="40" height="40"><h1>Cognisa <span>Med</span></h1></a>
+    <nav class="nav"><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a></nav>
   </div>
-
-  <!-- HERO -->
-  <div style="width:100%;background:#1F3B36;border-top:1px solid rgba(244,241,234,0.12);">
-    <div style="max-width:1200px;margin:0 auto;padding:100px clamp(16px,6vw,64px) 96px;">
-      <div style="max-width:760px;">
-        <div style="color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:24px;">Ecossistema de cuidado para o envelhecimento</div>
-        <h1 style="color:#F4F1EA;font-size:76px;line-height:1.05;letter-spacing:.01em;">Panteão Vital</h1>
-        <div style="width:56px;height:1px;background:#B8915A;margin:36px 0;"></div>
-        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;line-height:1.5;color:#E3DFD3;max-width:640px;margin:0 0 32px;">
-          Ciência sem sabedoria é tecnologia sem direção. Sabedoria sem ciência é intuição sem critério.
-        </p>
-        <p style="font-size:16px;line-height:1.7;color:#C9C3B4;max-width:560px;margin:0 0 44px;">
-          Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente. Sete domínios, um só método, conduzido pelo Dr. Fausto Azambuja Machado.
-        </p>
-        <a href="#dominios" class="cta-gold" style="display:inline-block;padding:16px 34px;border:1px solid #B8915A;color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.1em;">
-          Explorar os sete domínios
-        </a>
-      </div>
-    </div>
+  <p class="mote">Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente.</p>
+  <p class="intro">Repositório de formulários, escalas e materiais de orientação em geriatria, organizados por área clínica. Escolha abaixo o que procura, ou use a busca.</p>
+  <div class="how">
+    <button type="button" data-go="paciente"><b>Pacientes e cuidadores</b>Questionários que você pode preencher em casa e levar à consulta.</button>
+    <button type="button" data-go="medico"><b>Médicos</b>Escalas e escores para aplicar na consulta, com pontuação automática.</button>
+    <button type="button" data-go="materiais"><b>Materiais</b>Guias, checklists para a geladeira, roteiros e vídeos de orientação.</button>
   </div>
+</div></header>
 
-  <!-- VIDEO -->
-  <div style="width:100%;background:#EAE4D6;">
-    <div style="max-width:1000px;margin:0 auto;padding:72px clamp(16px,6vw,64px);">
-      <div style="width:100%;aspect-ratio:16/9;background:#1F3B36;display:flex;align-items:center;justify-content:center;position:relative;">
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="30" stroke="#B8915A" stroke-width="1"/>
-          <path d="M26 20 L46 32 L26 44 Z" fill="#B8915A"/>
-        </svg>
-        <div style="position:absolute;bottom:20px;left:24px;color:#C9C3B4;font-size:12px;letter-spacing:.06em;">Apresentação do Panteão Vital — Dr. Fausto Azambuja Machado</div>
-      </div>
-    </div>
+<div class="bar"><div class="wrap">
+  <input id="q" class="search" type="search" placeholder="Buscar por nome, sigla ou tema (ex.: MoCA, quedas, cuidador)" autocomplete="off" aria-label="Buscar">
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div></div>
+
+<main><div class="wrap">
+  <div class="note">Ferramentas de apoio. Não substituem a avaliação clínica presencial. Para pacientes: não preencha dados de identificação ao enviar o resultado por mensagem.</div>
+  <div class="tools"><span id="chips"></span><button class="lnk" id="toggle">Expandir tudo</button></div>
+  <div id="list"></div>
+</div></main>
+
+<section class="canal">
+  <h2>Canal no Telegram</h2>
+  <p>Novidades da Cognisa Med direto no seu telefone.</p>
+  <a href="https://t.me/faustodr">Entrar no canal →</a>
+</section>
+
+<footer><div class="wrap">
+  <p class="mote2">“Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente.”</p>
+  <div class="eco">
+    <b>Ecossistema Dr. Fausto Azambuja</b>
+    <a href="https://www.drfaustoazambuja.com.br">Consulta</a> · <a href="https://www.cafecomodoutor.com.br">Conhecimento</a> · <a href="/">Método</a><br>
+    <i>Ciência para envelhecer melhor.</i>
   </div>
-
-  <!-- DOMÍNIOS -->
-  <div id="dominios" style="width:100%;background:#F4F1EA;">
-    <div style="max-width:1200px;margin:0 auto;padding:96px clamp(16px,6vw,64px) 40px;">
-      <div style="max-width:620px;margin-bottom:clamp(16px,6vw,64px);">
-        <div style="color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:18px;">Sete domínios, um só método</div>
-        <h2 style="font-size:38px;line-height:1.2;color:#1F3B36;">Escolha o tema que você precisa agora</h2>
-        <p style="font-size:15px;line-height:1.7;color:#5C6B64;margin-top:18px;">Cada deus reúne orientações práticas, sinais de alerta e conteúdo em vídeo para cuidar de si ou de quem você ama.</p>
-      </div>
-    </div>
-    <div style="max-width:1200px;margin:0 auto 0;padding:0 clamp(16px,6vw,64px) 96px;">
-      <div class="cg-domains" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(31,59,54,0.15);border-left:1px solid rgba(31,59,54,0.15);">
-
-        <a href="apolo.html" class="domain-cell" style="display:block;padding:44px 36px;border-right:1px solid rgba(31,59,54,0.15);border-bottom:1px solid rgba(31,59,54,0.15);">
-          <img src="img/brasoes/brasao-apolo.svg" alt="Brasão de Apolo: lira e sol" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">I</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Apolo</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">Medicina baseada em evidências, uso correto dos remédios e o seu plano de cuidado.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="hermes.html" class="domain-cell" style="display:block;padding:44px 36px;border-right:1px solid rgba(31,59,54,0.15);border-bottom:1px solid rgba(31,59,54,0.15);">
-          <img src="img/brasoes/brasao-hermes.svg" alt="Brasão de Hermes: caduceu" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">II</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Hermes</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">Tecnologia, comunicação com sua equipe de saúde e diretivas antecipadas.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="atena.html" class="domain-cell" style="display:block;padding:44px 36px;border-bottom:1px solid rgba(31,59,54,0.15);">
-          <img src="img/brasoes/brasao-atena.svg" alt="Brasão de Atena: coruja" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">III</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Atena</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">Cognição, reserva cerebral e a mente que dura.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="hefesto.html" class="domain-cell" style="display:block;padding:44px 36px;border-right:1px solid rgba(31,59,54,0.15);">
-          <img src="img/brasoes/brasao-hefesto.svg" alt="Brasão de Hefesto: martelo, bigorna e engrenagem" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">IV</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Hefesto</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">Músculo, força funcional e prevenção de quedas.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="demeter.html" class="domain-cell" style="display:block;padding:44px 36px;border-right:1px solid rgba(31,59,54,0.15);">
-          <img src="img/brasoes/brasao-demeter.svg" alt="Brasão de Deméter: espigas de trigo em uma tigela" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">V</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Deméter</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">Nutrição, microbioma e o que colocar no prato.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="hestia.html" class="domain-cell" style="display:block;padding:44px 36px;">
-          <img src="img/brasoes/brasao-hestia.svg" alt="Brasão de Héstia: casa com chama" width="88" height="88" style="display:block;width:88px;height:88px;margin-bottom:22px;">
-          <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:18px;">VI</div>
-          <h3 style="font-size:26px;margin-bottom:10px;">Héstia</h3>
-          <p style="font-size:14px;line-height:1.6;color:#5C6B64;min-height:clamp(16px,6vw,64px);">O lar, o cuidador e a sustentabilidade do cuidado.</p>
-          <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-top:22px;color:#1F3B36;">Entrar →</div>
-        </a>
-
-        <a href="dionisio.html" class="domain-cell" style="display:block;grid-column:1 / -1;padding:44px 36px;border-top:1px solid rgba(31,59,54,0.15);">
-          <div style="display:flex;align-items:center;gap:36px;flex-wrap:wrap;">
-            <img src="img/brasoes/brasao-dionisio.svg" alt="Brasão de Dionísio: taça e cacho de uva" width="88" height="88" style="display:block;width:88px;height:88px;flex-shrink:0;">
-            <div style="flex:1;min-width:240px;">
-              <div style="color:#B8915A;font-size:13px;letter-spacing:.1em;margin-bottom:12px;">VII</div>
-              <h3 style="font-size:26px;margin-bottom:10px;">Dionísio</h3>
-              <p style="font-size:14px;line-height:1.6;color:#5C6B64;max-width:620px;">Prazer com medida: metabolismo, fígado, álcool e açúcar — a alegria de viver sem pagar o preço no corpo.</p>
-            </div>
-            <div class="domain-enter" style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#1F3B36;">Entrar →</div>
-          </div>
-        </a>
-
-      </div>
-    </div>
+  <div class="cols">
+    <div><div class="nome">Dr. Fausto Azambuja Machado</div>Geriatra &amp; Internista<br>CRM-MG 39.242<br>RQE Geriatria 15.603 · RQE Clínica Médica 15.602</div>
+    <div><h3>Consultórios</h3>Pampulha — Av. Alfredo Camarate, 259<br>Centro — Av. Alfredo Balena, 189<br>Belo Horizonte, MG</div>
+    <div class="links"><h3>Links</h3><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a href="https://youtube.com/@drfaustogeriatra">YouTube</a><a href="https://cafecomodoutor.com.br">Café com o Doutor</a></div>
   </div>
-
-  <!-- FORMULÁRIOS -->
-  <div id="formularios" style="width:100%;background:#142823;">
-    <div style="max-width:1200px;margin:0 auto;padding:88px clamp(16px,6vw,64px);display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap;">
-      <div style="max-width:620px;">
-        <div style="color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:16px;">Formulários e instrumentos clínicos</div>
-        <h2 style="color:#F4F1EA;font-size:34px;line-height:1.25;margin-bottom:16px;">IVCF-20, GDS-15, escalas de sobrecarga do cuidador e outros instrumentos de apoio</h2>
-        <p style="color:#C9C3B4;font-size:15px;line-height:1.7;">Preenchíveis, com opção de baixar em PDF, copiar o resultado ou enviar por WhatsApp.</p>
-      </div>
-      <a href="formularios.html" class="cta-gold" style="flex-shrink:0;display:inline-block;padding:17px 36px;border:1px solid #B8915A;color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.1em;">
-        Acessar formulários
-      </a>
-    </div>
+  <div class="legal">
+    <p>Este conteúdo é educativo e não substitui consulta médica presencial. As orientações e formulários aqui disponíveis são ferramentas de apoio e triagem.</p>
+    <p>© Cognisa Med — Dr. Fausto Azambuja Machado, 2026 · <a class="prof" href="painel/login.html" id="area-medica">Acesso profissional</a></p>
   </div>
+</div></footer>
 
-  <!-- MATERIAIS -->
-  <div id="materiais" style="width:100%;background:#142823;border-top:1px solid rgba(244,241,234,0.12);">
-    <div style="max-width:1200px;margin:0 auto;padding:72px clamp(16px,6vw,64px);display:flex;align-items:center;justify-content:space-between;gap:48px;flex-wrap:wrap;">
-      <div style="max-width:620px;">
-        <div style="color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:16px;">Materiais para você</div>
-        <h2 style="color:#F4F1EA;font-size:34px;line-height:1.25;margin-bottom:16px;">Guias, checklists e roteiros para a geladeira e para a consulta</h2>
-        <p style="color:#C9C3B4;font-size:15px;line-height:1.7;">Hospital, demência e comportamento, quem cuida, saúde no dia a dia: tudo reunido por tema, para baixar em PDF.</p>
-      </div>
-      <a href="materiais.html" class="cta-gold" style="flex-shrink:0;display:inline-block;padding:17px 36px;border:1px solid #B8915A;color:#B8915A;font-size:13px;text-transform:uppercase;letter-spacing:.1em;">
-        Ver todos os materiais
-      </a>
-    </div>
-  </div>
+<script>
+/* ============ DADOS — edite aqui ============
+   aba: "paciente" | "medico" | "materiais"
+   dom: chave de DOMINIOS
+   tipo (opcional): rótulo pequeno ao lado do nome (ex.: "PDF", "vídeo")
+*/
+const DOMINIOS = {
+  cognicao:    {nome:"Cognição e humor"},
+  mobilidade:  {nome:"Mobilidade e função"},
+  nutricao:    {nome:"Nutrição e metabolismo"},
+  medicacao:   {nome:"Medicação e sono"},
+  cuidador:    {nome:"Cuidador e domicílio"},
+  planejamento:{nome:"Planejamento do cuidado"},
+  outros:      {nome:"Outros rastreios e escores"}
+};
+const ITENS = [
+ /* ---- Formulários do paciente/cuidador ---- */
+ {aba:"paciente",dom:"cognicao",nome:"Escala de Depressão Geriátrica",sigla:"GDS-15",desc:"Rastreio de sintomas depressivos em 15 perguntas.",tags:["depressão","humor"],href:"cognisa-gds15.html"},
+ {aba:"paciente",dom:"cognicao",nome:"Preocupação e ansiedade",sigla:"GAD-7",desc:"7 perguntas sobre as últimas 2 semanas.",tags:["ansiedade","humor"],href:"cognisa-gad7.html"},
+ {aba:"paciente",dom:"cognicao",nome:"Inventário de Ansiedade Geriátrica (versão curta)",sigla:"GAI-SF",desc:"5 perguntas, concordo ou discordo, sobre ansiedade na última semana.",tags:["ansiedade","humor","rastreio"],href:"cognisa-gai-sf.html"},
+ {aba:"paciente",dom:"cognicao",nome:"Cognitive Function Instrument",sigla:"CFI",desc:"Mudança cognitiva percebida, com aplicação dupla: paciente e informante.",tags:["memória","queixa cognitiva","demência"],href:"cognisa-cfi.html"},
+ {aba:"paciente",dom:"cognicao",nome:"Inventário Neuropsiquiátrico (cuidador)",sigla:"NPI-Q",desc:"Comportamento e humor, preenchido pelo cuidador.",tags:["demência","comportamento","cuidador"],href:"cognisa-npiq.html"},
+ {aba:"paciente",dom:"cognicao",nome:"Minha Memória Mudou?",sigla:"",desc:"Guia para observar e descrever mudanças na memória e no comportamento.",tags:["memória","demência"],href:"cognisa-minha-memoria-mudou.html"},
+ {aba:"paciente",dom:"cognicao",nome:"O que mudou no comportamento?",sigla:"",desc:"Roteiro para familiares e cuidadores de pessoas com alterações de memória e confusão.",tags:["comportamento","demência","cuidador"],href:"cognisa-o-que-mudou-no-comportamento.html"},
+ {aba:"paciente",dom:"mobilidade",nome:"Índice de Katz",sigla:"ABVD",desc:"Atividades básicas de vida diária: banho, vestir-se, higiene, transferência, continência, alimentação.",tags:["funcionalidade","AVD"],href:"cognisa-katz-abvd.html"},
+ {aba:"paciente",dom:"mobilidade",nome:"Escala de Lawton",sigla:"AIVD",desc:"Atividades instrumentais de vida diária: telefone, compras, finanças, medicamentos e mais.",tags:["funcionalidade","AVD"],href:"cognisa-lawton-aivd.html"},
+ {aba:"paciente",dom:"mobilidade",nome:"Rastreio de sarcopenia",sigla:"SARC-F",desc:"Força, marcha, levantar da cadeira, escadas e quedas.",tags:["sarcopenia","quedas","força"],href:"cognisa-sarcf.html"},
+ {aba:"paciente",dom:"mobilidade",nome:"Zonas de Treinamento",sigla:"",desc:"Frequência cardíaca e VO₂ por zona a partir da idade (Tanaka e Karvonen), com gráfico.",tags:["exercício","força"],href:"cognisa-zonas-fc.html"},
+ {aba:"paciente",dom:"nutricao",nome:"Calculadora de IMC",sigla:"IMC",desc:"Faixas ajustadas para o adulto mais velho.",tags:["nutrição","peso"],href:"cognisa-imc.html"},
+ {aba:"paciente",dom:"nutricao",nome:"Mini Avaliação Nutricional",sigla:"MAN",desc:"Triagem de risco nutricional (forma reduzida).",tags:["nutrição","desnutrição"],href:"cognisa-man.html"},
+ {aba:"paciente",dom:"nutricao",nome:"Estou Comendo Bem?",sigla:"",desc:"Guia para observar alimentação, peso, proteína, líquidos e sinais de atenção.",tags:["nutrição","peso"],href:"cognisa-estou-comendo-bem.html"},
+ {aba:"paciente",dom:"nutricao",nome:"Meu Metabolismo",sigla:"",desc:"Cintura, triglicerídeos, HDL, pressão e glicemia: os cinco critérios da síndrome metabólica.",tags:["metabolismo","risco cardiovascular"],href:"cognisa-metabolismo.html"},
+ {aba:"paciente",dom:"medicacao",nome:"Diário de Sono Simplificado",sigla:"",desc:"Duração, latência, sonolência diurna e higiene do sono.",tags:["sono","insônia","apneia"],href:"cognisa-diario-sono.html"},
+ {aba:"paciente",dom:"medicacao",nome:"Como Tenho Dormido?",sigla:"",desc:"Guia para observar o sono e levar informações úteis para a consulta.",tags:["sono","insônia"],href:"cognisa-como-tenho-dormido.html"},
+ {aba:"paciente",dom:"medicacao",nome:"Meus Remédios Estão Me Fazendo Bem?",sigla:"",desc:"Guia para organizar medicamentos e identificar situações que merecem revisão.",tags:["medicamentos","polifarmácia"],href:"cognisa-meus-remedios-fazendo-bem.html"},
+ {aba:"paciente",dom:"cuidador",nome:"Escala de Sobrecarga do Cuidador",sigla:"Zarit",desc:"Para quem cuida, não para o paciente.",tags:["cuidador","sobrecarga"],href:"cognisa-zarit.html"},
+ {aba:"paciente",dom:"cuidador",nome:"Cuidar de Quem Cuida",sigla:"",desc:"Um espaço para o cuidador se reconhecer no cuidado que oferece.",tags:["cuidador","sobrecarga"],href:"cognisa-cuidar-de-quem-cuida.html"},
+ {aba:"paciente",dom:"cuidador",nome:"Minha Casa Mais Segura",sigla:"",desc:"Checklist para prevenir quedas e continuar se movimentando com segurança em casa.",tags:["quedas","domicílio","segurança"],href:"cognisa-minha-casa-mais-segura.html"},
+ {aba:"paciente",dom:"cuidador",nome:"Minha Pele Protegida",sigla:"",desc:"Seis cuidados para a pele de quem envelhece, com guia em PDF e avaliação simples da pele.",tags:["pele","domicílio"],href:"cognisa-minha-pele-protegida.html"},
+ {aba:"paciente",dom:"planejamento",nome:"Prepare-se para sua consulta geriátrica",sigla:"",desc:"Checklist para chegar mais preparado(a): documentos, medicações e dúvidas.",tags:["consulta","organização"],href:"cognisa-prepare-se-para-consulta.html"},
+ {aba:"paciente",dom:"planejamento",nome:"Meu Retrato de Saúde",sigla:"",desc:"Memória, mobilidade, alimentação e medicamentos num só retrato, para consultas e atendimentos.",tags:["consulta","organização"],href:"cognisa-meu-retrato-de-saude.html"},
+ {aba:"paciente",dom:"outros",nome:"Teste de uso de álcool",sigla:"AUDIT",desc:"Identificação de problemas relacionados ao uso de álcool.",tags:["álcool"],href:"cognisa-audit.html"},
+ {aba:"paciente",dom:"outros",nome:"Sintomas urinários",sigla:"AUA/IPSS",desc:"Sintomas urinários e prostáticos.",tags:["urinário","próstata"],href:"cognisa-aua-score.html"},
 
-  <!-- NEWSLETTER -->
-  <div style="width:100%;background:#F4F1EA;">
-    <div style="max-width:1200px;margin:0 auto;padding:96px clamp(16px,6vw,64px);">
-      <div style="max-width:560px;margin:0 auto;background:#EAE4D6;padding:52px 48px;text-align:center;">
-        <h2 style="font-size:22px;margin-bottom:14px;">Canal no Telegram</h2>
-        <p style="font-size:14px;line-height:1.7;color:#5C6B64;margin-bottom:28px;">Atualizações do Panteão Vital direto no seu telefone.</p>
-        <a href="https://t.me/faustodr" class="cta-line" style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#1F3B36;border-bottom:1px solid #B8915A;padding-bottom:4px;">Entrar no canal →</a>
-      </div>
-    </div>
-  </div>
+ /* ---- Formulários do médico ---- */
+ {aba:"medico",dom:"cognicao",nome:"Mini Exame do Estado Mental",sigla:"MEEM",desc:"Rastreio cognitivo com ponto de corte por escolaridade.",tags:["cognição","rastreio","demência"],href:"cognisa-medico-meem.html"},
+ {aba:"medico",dom:"cognicao",nome:"Montreal Cognitive Assessment",sigla:"MoCA",desc:"Mais sensível que o MEEM para déficits leves.",tags:["cognição","rastreio","demência"],href:"cognisa-medico-moca.html"},
+ {aba:"medico",dom:"cognicao",nome:"Escala de Depressão Geriátrica",sigla:"GDS-15",desc:"Rastreio de sintomas depressivos.",tags:["depressão","humor","rastreio"],href:"cognisa-medico-gds15.html"},
+ {aba:"medico",dom:"cognicao",nome:"Ansiedade generalizada",sigla:"GAD-7",desc:"Rastreio de ansiedade generalizada.",tags:["ansiedade","humor","rastreio"],href:"cognisa-medico-gad7.html"},
+ {aba:"medico",dom:"cognicao",nome:"Inventário de Ansiedade Geriátrica (completo)",sigla:"GAI",desc:"20 itens, 0 a 20 pontos; corte 13 (estudo brasileiro) e 11 (original).",tags:["ansiedade","humor","rastreio"],href:"cognisa-medico-gai.html"},
+ {aba:"medico",dom:"cognicao",nome:"Inventário Neuropsiquiátrico",sigla:"NPI-Q",desc:"Comportamento, humor e estresse do cuidador.",tags:["demência","comportamento","cuidador"],href:"cognisa-medico-npiq.html"},
+ {aba:"medico",dom:"cognicao",nome:"Cognitive Function Instrument",sigla:"CFI",desc:"Mudança cognitiva percebida, paciente e informante.",tags:["cognição","queixa cognitiva"],href:"cognisa-medico-cfi.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Índice de Vulnerabilidade Clínico-Funcional",sigla:"IVCF-20",desc:"Triagem de fragilidade em 8 domínios.",tags:["fragilidade","funcionalidade","rastreio"],href:"cognisa-medico-ivcf20.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Índice de Katz",sigla:"ABVD",desc:"Atividades básicas de vida diária.",tags:["funcionalidade","AVD"],href:"cognisa-medico-katz.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Escala de Lawton-Brody",sigla:"AIVD",desc:"Atividades instrumentais de vida diária.",tags:["funcionalidade","AVD"],href:"cognisa-medico-lawton.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Short Physical Performance Battery",sigla:"SPPB",desc:"Equilíbrio, marcha e força de membros inferiores.",tags:["fragilidade","quedas","força"],href:"cognisa-sppb.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Rastreio de sarcopenia",sigla:"SARC-F",desc:"Força, mobilidade e quedas.",tags:["sarcopenia","quedas","força"],href:"cognisa-medico-sarcf.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Prontidão para atividade física",sigla:"PAR-Q+",desc:"Triagem de segurança para início de atividade física.",tags:["exercício","risco"],href:"cognisa-parq-plus.html"},
+ {aba:"medico",dom:"mobilidade",nome:"Escala de Braden",sigla:"",desc:"Risco de lesão por pressão, 6 subescalas.",tags:["lesão por pressão","risco"],href:"cognisa-medico-braden.html"},
+ {aba:"medico",dom:"nutricao",nome:"Mini Avaliação Nutricional completa",sigla:"MNA",desc:"Triagem (A–F) e avaliação global (G–R), 18 itens, 30 pontos; usa peso, altura, braço e panturrilha.",tags:["nutrição","desnutrição","rastreio"],href:"cognisa-medico-mna-completa.html"},
+ {aba:"medico",dom:"nutricao",nome:"Mini Avaliação Nutricional (forma reduzida)",sigla:"MNA-SF",desc:"Triagem de risco nutricional.",tags:["nutrição","desnutrição","rastreio"],href:"cognisa-medico-mna.html"},
+ {aba:"medico",dom:"nutricao",nome:"Índice de Massa Corporal",sigla:"IMC",desc:"Faixas ajustadas para o adulto mais velho.",tags:["nutrição","peso"],href:"cognisa-medico-imc.html"},
+ {aba:"medico",dom:"nutricao",nome:"Síndrome metabólica + FIB-4",sigla:"",desc:"Critérios harmonizados (2009) e índice FIB-4 para risco de fibrose hepática.",tags:["metabolismo","risco cardiovascular","fígado"],href:"cognisa-medico-metabolismo.html"},
+ {aba:"medico",dom:"medicacao",nome:"Diário de Sono Simplificado",sigla:"",desc:"Duração, latência, sonolência diurna e higiene do sono.",tags:["sono","insônia"],href:"cognisa-medico-diario-sono.html"},
+ {aba:"medico",dom:"medicacao",nome:"Risco de apneia obstrutiva do sono",sigla:"STOP-Bang",desc:"Rastreamento de risco para apneia obstrutiva do sono.",tags:["sono","apneia","risco"],href:"cognisa-stop-bang.html"},
+ {aba:"medico",dom:"cuidador",nome:"Escala de Sobrecarga do Cuidador",sigla:"Zarit",desc:"Sobrecarga do cuidador.",tags:["cuidador","sobrecarga"],href:"cognisa-medico-zarit.html"},
+ {aba:"medico",dom:"cuidador",nome:"Índice de Vulnerabilidade Sócio-Familiar",sigla:"IVSF-10",desc:"Rede de suporte e risco social, aplicação verbal.",tags:["social","família","fragilidade"],href:"cognisa-medico-ivsf10.html"},
+ {aba:"medico",dom:"outros",nome:"Classificação ASA",sigla:"ASA",desc:"Risco anestésico-cirúrgico (American Society of Anesthesiologists).",tags:["pré-operatório","risco"],href:"cognisa-medico-asa.html"},
+ {aba:"medico",dom:"outros",nome:"Gravidade da pneumonia comunitária",sigla:"CURB-65",desc:"Escore de gravidade em pneumonia adquirida na comunidade.",tags:["pneumonia","internação","risco"],href:"cognisa-medico-curb65.html"},
+ {aba:"medico",dom:"outros",nome:"Índice BODE",sigla:"BODE",desc:"Índice prognóstico multidimensional em DPOC.",tags:["DPOC","prognóstico"],href:"cognisa-medico-bode.html"},
+ {aba:"medico",dom:"outros",nome:"Teste de uso de álcool",sigla:"AUDIT",desc:"Identificação de problemas relacionados ao uso de álcool.",tags:["álcool","risco"],href:"cognisa-medico-audit.html"},
+ {aba:"medico",dom:"outros",nome:"Sintomas urinários",sigla:"AUA/IPSS",desc:"Sintomas urinários e prostáticos.",tags:["urinário","próstata"],href:"cognisa-medico-aua.html"},
 
-  <!-- FOOTER -->
-  <div style="width:100%;background:#1F3B36;">
-    <div style="max-width:1200px;margin:0 auto;padding:72px clamp(16px,6vw,64px) 40px;">
-      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#E3DFD3;max-width:560px;margin-bottom:56px;">
-        "Envelhecer com excelência — mente clara, corpo ativo e cuidado inteligente."
-      </p>
-      <div style="text-align:center;padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid rgba(244,241,234,0.12);">
-        <p style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:#F4F1EA;margin-bottom:4px;">Ecossistema Dr. Fausto Azambuja</p>
-        <p style="font-size:13px;color:#9CA9A2;margin-bottom:6px;">
-          <a href="https://www.drfaustoazambuja.com.br" class="footer-link" style="color:#B8915A;">Consulta</a> ·
-          <a href="https://www.cafecomodoutor.com.br" class="footer-link" style="color:#B8915A;">Conhecimento</a> ·
-          <a href="index.html" class="footer-link" style="color:#B8915A;">Método</a>
-        </p>
-        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:#7C8A82;margin:0;">Ciência para envelhecer melhor.</p>
-      </div>
-      <div class="cg-footer" style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(244,241,234,0.12);">
-        <div>
-          <div style="color:#F4F1EA;font-size:15px;margin-bottom:8px;">Dr. Fausto Azambuja Machado</div>
-          <div style="color:#9CA9A2;font-size:13px;line-height:1.8;">Geriatra &amp; Internista<br>CRM-MG 39.242<br>RQE Geriatria 15.603 · RQE Clínica 15.602</div>
-        </div>
-        <div>
-          <div style="color:#F4F1EA;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Consultórios</div>
-          <div style="color:#9CA9A2;font-size:13px;line-height:1.8;">Pampulha — Av. Alfredo Camarate, 259<br>Centro — Av. Alfredo Balena, 189</div>
-        </div>
-        <div>
-          <div style="color:#F4F1EA;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">Links</div>
-          <div style="display:flex;flex-direction:column;gap:8px;color:#9CA9A2;font-size:13px;">
-            <a href="sobre.html" class="footer-link">Sobre</a>
-            <a href="contato.html" class="footer-link">Contato</a>
-            <a href="https://youtube.com/@drfaustogeriatra" class="footer-link">YouTube</a>
-            <a href="https://cafecomodoutor.com.br" class="footer-link">Café com o Doutor</a>
-            <a href="painel/login.html" class="footer-link">Área do Médico</a>
-          </div>
-        </div>
-      </div>
-      <div style="padding-top:28px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
-        <p style="color:#7C8A82;font-size:12px;line-height:1.7;max-width:640px;margin:0;">Este conteúdo é educativo e não substitui consulta médica presencial. As orientações e formulários aqui disponíveis são ferramentas de apoio e triagem.</p>
-        <p style="color:#7C8A82;font-size:12px;margin:0;white-space:nowrap;">© Cognisa — Dr. Fausto Azambuja Machado, 2026</p>
-      </div>
-    </div>
-  </div>
+ /* ---- Materiais ---- */
+ {aba:"materiais",dom:"cognicao",nome:"Minha Memória Mudou?",desc:"Guia para observar mudanças na memória, no pensamento e no dia a dia.",tags:["memória","guia"],href:"materiais/minha-memoria-mudou.html"},
+ {aba:"materiais",dom:"cognicao",nome:"O que mudou no comportamento?",desc:"Roteiro para familiares e cuidadores de pessoas com alterações de memória e confusão.",tags:["comportamento","demência","cuidador"],href:"materiais/o-que-mudou-no-comportamento.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Roteiro Pré-Consulta: memória e cognição",desc:"Para imprimir e preencher em família e enviar ao consultório antes da consulta.",tags:["memória","consulta"],href:"materiais/roteiro-pre-consulta-memoria.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Como falar de memória com quem você ama",tipo:"checklist",desc:"Como abrir a conversa, o que evitar e como preparar o dia da consulta.",tags:["memória","cuidador","checklist"],href:"materiais/checklist-conversa-memoria-geladeira.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Quando a confusão começa de repente",tipo:"checklist",desc:"Delirium, a confusão aguda: como reconhecer e o que a família pode fazer.",tags:["delirium","confusão","checklist"],href:"materiais/checklist-delirium-geladeira.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Ele não consegue sossegar",tipo:"checklist",desc:"O que verificar, o que fazer na hora da agitação e quando chamar ajuda.",tags:["agitação","demência","checklist"],href:"materiais/checklist-agitacao-geladeira.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Quando o sol baixa",tipo:"roteiro",desc:"Roteiro do fim da tarde: o dia que prepara, a hora de escurecer e o que fazer se a agitação começar.",tags:["agitação","demência","cuidador"],href:"materiais/roteiro-fim-de-tarde.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Quando a noite vira dia",tipo:"roteiro",desc:"Roteiro da noite em casa: a chegada da noite e o que fazer quando a pessoa acorda.",tags:["sono","demência","cuidador"],href:"materiais/roteiro-a-noite-em-casa.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Delírios e alucinações",tipo:"checklist",desc:"O que dizer na hora, a casa mais segura e quando chamar ajuda.",tags:["comportamento","demência","checklist"],href:"materiais/checklist-delirios-geladeira.html"},
+ {aba:"materiais",dom:"cognicao",nome:"Apatia, tristeza e ansiedade",tipo:"checklist",desc:"O que fazer em casa quando a vontade some.",tags:["humor","ansiedade","checklist"],href:"materiais/checklist-vontade-geladeira.html"},
+ {aba:"materiais",dom:"cognicao",nome:"A televisão ficou mais alta",tipo:"checklist",desc:"Quando o idoso ouve mal: o que investigar, como conversar e o aparelho auditivo.",tags:["audição","checklist"],href:"materiais/checklist-audicao-geladeira.html"},
+ {aba:"materiais",dom:"mobilidade",nome:"Minha Casa Mais Segura",desc:"Checklist para prevenir quedas e continuar se movimentando com segurança em casa.",tags:["quedas","domicílio"],href:"materiais/minha-casa-mais-segura.html"},
+ {aba:"materiais",dom:"mobilidade",nome:"O fôlego que sobra",tipo:"checklist",desc:"Fôlego depois dos 60: o teste da conversa, o teste da escada e como construir fôlego com segurança.",tags:["exercício","checklist"],href:"materiais/checklist-folego-geladeira.html"},
+ {aba:"materiais",dom:"nutricao",nome:"Estou Comendo Bem?",desc:"Alimentação, peso e sinais de que o corpo recebe menos ou mais do que precisa.",tags:["nutrição","guia"],href:"materiais/estou-comendo-bem.html"},
+ {aba:"materiais",dom:"nutricao",nome:"Prato cheio, prato vazio",tipo:"checklist",desc:"Comida e demência: quando recusa ou não para de comer.",tags:["nutrição","demência","checklist"],href:"materiais/checklist-alimentacao-geladeira.html"},
+ {aba:"materiais",dom:"nutricao",nome:"Proteína depois dos 60: como colocar no prato",tipo:"checklist",desc:"Proteína nas quatro refeições, com espaço para o médico escrever a meta.",tags:["nutrição","sarcopenia","checklist"],href:"materiais/checklist-proteina-geladeira.html"},
+ {aba:"materiais",dom:"medicacao",nome:"Meus Remédios Estão Me Fazendo Bem?",desc:"Organizar os medicamentos e perceber situações que merecem ser revistas.",tags:["medicamentos","polifarmácia"],href:"materiais/meus-remedios-fazendo-bem.html"},
+ {aba:"materiais",dom:"medicacao",nome:"Como Tenho Dormido?",desc:"Observar o sono e levar informações úteis para a consulta.",tags:["sono","guia"],href:"materiais/como-tenho-dormido.html"},
+ {aba:"materiais",dom:"cuidador",nome:"Cuidar de Quem Cuida",desc:"Um espaço para o cuidador se reconhecer no cuidado que oferece.",tags:["cuidador","sobrecarga"],href:"materiais/cuidar-de-quem-cuida.html"},
+ {aba:"materiais",dom:"cuidador",nome:"Quando o banho vira uma batalha",tipo:"checklist",desc:"Banho e demência: como preparar o banheiro e o que fazer quando recusa.",tags:["cuidador","demência","checklist"],href:"materiais/checklist-banho-geladeira.html"},
+ {aba:"materiais",dom:"cuidador",nome:"Minha Pele Protegida",desc:"Seis cuidados para a pele de quem envelhece e uma avaliação simples da pele.",tags:["pele","cuidador"],href:"cognisa-minha-pele-protegida.html"},
+ {aba:"materiais",dom:"planejamento",nome:"Todos os exames, doutor?",tipo:"checklist",desc:"Os cinco Ds e as perguntas para fazer ao médico antes de pedir exames.",tags:["exames","consulta","checklist"],href:"materiais/checklist-cinco-ds-geladeira.html"},
+ {aba:"materiais",dom:"planejamento",nome:"Sinais que Não Esperam",tipo:"PDF",desc:"Quando uma mudança no idoso não deve esperar: o que pede o 192, o pronto-socorro ou o consultório.",tags:["urgência","hospital"],href:"materiais/pdf/sinais-que-nao-esperam.pdf"},
+ {aba:"materiais",dom:"planejamento",nome:"Vou para o Hospital. E Agora?",tipo:"PDF",desc:"Como preparar a ida e a internação da pessoa idosa, e uma alta mais segura.",tags:["hospital","internação"],href:"materiais/pdf/vou-para-o-hospital.pdf"},
+ {aba:"materiais",dom:"planejamento",nome:"Voltando para Casa",tipo:"PDF",desc:"Recuperação mais segura depois da internação, semana a semana.",tags:["hospital","internação"],href:"materiais/pdf/voltando-para-casa.pdf"},
+ {aba:"materiais",dom:"planejamento",nome:"Prepare-se para sua consulta geriátrica",desc:"Documentos, medicações e dúvidas para chegar mais preparado(a).",tags:["consulta","organização"],href:"materiais/prepare-se-para-consulta.html"},
+ {aba:"materiais",dom:"planejamento",nome:"Minha Pasta de Saúde",desc:"Um lugar para manter as informações médicas organizadas e à mão.",tags:["organização","consulta"],href:"materiais/minha-pasta-de-saude.html"},
+ {aba:"materiais",dom:"planejamento",nome:"Meu Retrato de Saúde",desc:"Informações importantes sobre a saúde para levar às consultas e atendimentos.",tags:["consulta","organização"],href:"materiais/meu-retrato-de-saude.html"},
+ {aba:"materiais",dom:"outros",nome:"Vídeos de orientação",tipo:"vídeo",desc:"Canal do Dr. Fausto no YouTube.",tags:["vídeo"],href:"https://youtube.com/@drfaustogeriatra"}
+];
+const ABAS = [
+  {k:"paciente",  nome:"Formulários do paciente"},
+  {k:"medico",    nome:"Formulários do médico"},
+  {k:"materiais", nome:"Materiais"}
+];
+const ICONE = k => `img/icones/${k}.png`;
+/* Logo: quando houver, defina o caminho (ex.: "img/logo-oliveira.png") */
+const LOGO = "";
+if(LOGO){ const b=document.getElementById("brand"); b.classList.add("logo"); document.getElementById("logo").src=LOGO; }
 
-</div>
+/* ============ LÓGICA ============ */
+const $ = s => document.querySelector(s);
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let aba = (location.hash||"#paciente").slice(1); if(!ABAS.some(a=>a.k===aba)) aba="paciente";
+let tag = null, aberto = false;
+
+function render(){
+  $("#tabs").innerHTML = ABAS.map(a=>`<button class="tab ${a.k===aba?'on':''}" role="tab" aria-selected="${a.k===aba}" data-k="${a.k}">${a.nome}<small>${ITENS.filter(i=>i.aba===a.k).length}</small></button>`).join("");
+  const base = ITENS.filter(i=>i.aba===aba);
+  const cont = {}; base.forEach(i=>i.tags.forEach(t=>cont[t]=(cont[t]||0)+1));
+  const temas = Object.keys(cont).filter(t=>cont[t]>1).sort((a,b)=>a.localeCompare(b,"pt"));
+  $("#chips").innerHTML = temas.map(t=>`<button class="chip ${t===tag?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  const q = norm($("#q").value.trim());
+  const achados = base.filter(i=>{
+    if(tag && !i.tags.includes(tag)) return false;
+    if(!q) return true;
+    return norm([i.nome,i.sigla,i.desc,i.tipo,i.tags.join(" "),DOMINIOS[i.dom].nome].join(" ")).includes(q);
+  });
+  const list = $("#list");
+  if(!achados.length){
+    const outras = ABAS.filter(a=>a.k!==aba && q && ITENS.some(i=>i.aba===a.k && norm([i.nome,i.sigla,i.desc,i.tags.join(" "),DOMINIOS[i.dom].nome].join(" ")).includes(q)));
+    list.innerHTML = `<div class="empty">Nada encontrado nesta aba.${outras.length?`<br>Há resultados em: ${outras.map(a=>`<button class="lnk" data-go="${a.k}" style="margin:0">${a.nome}</button>`).join(" · ")}`:""}</div>`;
+    $("#toggle").style.display="none"; return;
+  }
+  $("#toggle").style.display="";
+  const open = (q||tag||aberto) ? "open" : "";
+  list.innerHTML = Object.keys(DOMINIOS).map(k=>{
+    const its = achados.filter(i=>i.dom===k); if(!its.length) return "";
+    return `<details ${open} data-dom="${k}"><summary><span class="ic"><img src="${ICONE(k)}" alt="" width="30" height="30"></span>${DOMINIOS[k].nome}<span class="n">${its.length}</span></summary><div class="items">${
+      its.map(i=>{ const ext=/^https?:/.test(i.href);
+        return `<a class="item" href="${esc(i.href)}"${ext?' target="_blank" rel="noopener"':''}><div class="t">${esc(i.nome)}${i.sigla?`<span class="s">${esc(i.sigla)}</span>`:""}${i.tipo?`<span class="k">${esc(i.tipo)}</span>`:""}</div><div class="d">${esc(i.desc)}</div><div class="tg">${i.tags.map(t=>`<i>${esc(t)}</i>`).join("")}</div></a>`;}).join("")
+    }</div></details>`;
+  }).join("");
+  $("#toggle").textContent = open ? "Recolher tudo" : "Expandir tudo";
+}
+function rolarParaLista(){ const topo=document.querySelector("header").offsetHeight; if(window.scrollY<topo-5) window.scrollTo({top:topo,behavior:"smooth"}); }
+function ir(k,manterBusca){ aba=k; tag=null; aberto=false; if(!manterBusca) $("#q").value=""; history.replaceState(null,"","#"+k); render(); rolarParaLista(); }
+
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(b) ir(b.dataset.k);});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b) ir(b.dataset.go,true);});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; tag=(tag===b.dataset.t)?null:b.dataset.t; render();});
+$("#q").addEventListener("input",render);
+$("#toggle").addEventListener("click",()=>{
+  const ds=[...document.querySelectorAll("#list details")]; const todos=ds.every(d=>d.open);
+  ds.forEach(d=>d.open=!todos); aberto=!todos; $("#toggle").textContent = todos?"Expandir tudo":"Recolher tudo";
+});
+document.querySelector(".how").addEventListener("click",e=>{const d=e.target.closest("[data-go]"); if(d) ir(d.dataset.go);});
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(ABAS.some(a=>a.k===k) && k!==aba){aba=k;tag=null;render();}});
+render();
+</script>
 </body>
 </html>

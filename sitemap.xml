@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cognisa.med.br/</loc></url>
-  <url><loc>https://cognisa.med.br/formularios.html</loc></url>
+  <url><loc>https://cognisa.med.br/cognisa-gai-sf.html</loc></url>
+  <url><loc>https://cognisa.med.br/cognisa-medico-gai.html</loc></url>
+  <url><loc>https://cognisa.med.br/cognisa-medico-mna-completa.html</loc></url>
   <url><loc>https://cognisa.med.br/sobre.html</loc></url>
   <url><loc>https://cognisa.med.br/contato.html</loc></url>
-  <url><loc>https://cognisa.med.br/apolo.html</loc></url>
-  <url><loc>https://cognisa.med.br/atena.html</loc></url>
-  <url><loc>https://cognisa.med.br/demeter.html</loc></url>
-  <url><loc>https://cognisa.med.br/hefesto.html</loc></url>
-  <url><loc>https://cognisa.med.br/hermes.html</loc></url>
-  <url><loc>https://cognisa.med.br/hestia.html</loc></url>
   <url><loc>https://cognisa.med.br/cognisa-asa.html</loc></url>
   <url><loc>https://cognisa.med.br/cognisa-aua-score.html</loc></url>
   <url><loc>https://cognisa.med.br/cognisa-audit.html</loc></url>
@@ -68,8 +64,6 @@
   <url><loc>https://cognisa.med.br/materiais/checklist-cinco-ds-geladeira</loc></url>
   <url><loc>https://cognisa.med.br/materiais/roteiro-pre-consulta-memoria</loc></url>
   <url><loc>https://cognisa.med.br/materiais/minha-pasta-de-saude</loc></url>
-  <url><loc>https://cognisa.med.br/materiais.html</loc></url>
-  <url><loc>https://cognisa.med.br/dionisio.html</loc></url>
   <url><loc>https://cognisa.med.br/cognisa-metabolismo.html</loc></url>
   <url><loc>https://cognisa.med.br/cognisa-medico-metabolismo.html</loc></url>
 </urlset>

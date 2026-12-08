@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.jpg">
+<title>MNA® Completa — Mini Avaliação Nutricional | Cognisa Med</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--teal:#1F3B36;--teal2:#2c524b;--gold:#B8915A;--ivory:#F4F1EA;--ink:#1d2a27;--mut:#6b7a76;--line:#ddd6c8;--card:#fffdf8;--ok:#2f6b4f;--warn:#a8741a;--bad:#9b3a2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5;padding-bottom:84px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{background:var(--teal);color:var(--ivory);padding:22px 0 20px}
+.back{color:#9fb0aa;font-size:13px;text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:32px;margin:6px 0 2px}
+h1 span{color:var(--gold)}
+header p{margin:0;color:#cfd8d4;font-size:14px}
+.badge{display:inline-block;margin-top:10px;border:1px solid rgba(184,145,90,.6);color:var(--gold);border-radius:12px;padding:2px 10px;font-size:12px}
+.legal{background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--mut);margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:23px;color:var(--teal);margin:0 0 4px}
+.sub{font-size:13px;color:var(--mut);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label.f{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+input[type=text],input[type=date],input[type=number],input[inputmode=decimal],select{width:100%;margin-top:3px;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.calc{font-size:13px;color:var(--teal2);margin-top:8px;min-height:18px}
+.q{border-top:1px solid var(--line);padding:14px 0 4px}
+.q:first-of-type{border-top:0}
+.qt{font-weight:600;font-size:15px}
+.qt .l{display:inline-block;background:var(--teal);color:var(--gold);border-radius:6px;font-size:12px;padding:0 7px;margin-right:7px;font-weight:600}
+.qh{font-size:12.5px;color:var(--mut);margin:2px 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt:hover{border-color:var(--gold)}
+.opt input{accent-color:var(--teal);width:18px;height:18px;flex:0 0 auto;margin:0}
+.opt .p{margin-left:auto;font-size:12px;color:var(--gold);font-weight:600;white-space:nowrap}
+.opt.on{border-color:var(--gold);background:#f6efe0}
+.auto{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);background:#f3eee2;border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:6px}
+.auto b{color:var(--teal)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec .pt{font-size:13px;color:var(--teal2);font-weight:600}
+.res{border-left:5px solid var(--gold)}
+.res .big{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--teal);line-height:1.1}
+.res .cls{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:14px;font-weight:600;font-size:14px;color:#fff}
+.cls.ok{background:var(--ok)}.cls.warn{background:var(--warn)}.cls.bad{background:var(--bad)}.cls.na{background:var(--mut)}
+.res ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--mut)}
+.incompl{margin-top:10px;background:#fbf1dc;border:1px solid #e6cf9b;border-radius:9px;padding:8px 12px;font-size:13px;color:#7a5612}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:inherit;font-weight:600;font-size:14px;border-radius:10px;padding:11px 16px;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:var(--ivory)}
+button.sec2{background:#fff;color:var(--teal)}
+button.wa{background:#25643f;border-color:#25643f}
+button:hover{filter:brightness(1.08)}
+.priv{font-size:12.5px;color:var(--mut);margin-top:10px}
+.ref{font-size:12px;color:var(--mut);line-height:1.5}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--teal);color:var(--ivory);padding:10px 18px;z-index:9;border-top:2px solid var(--gold)}
+.bar .in{max-width:820px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;font-size:14px;flex-wrap:wrap}
+.bar b{color:var(--gold)}
+footer{font-size:12px;color:var(--mut);padding:6px 0 20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" id="back" href="/#medico">← Voltar aos formulários</a>
+  <h1>MNA® <span>Completa</span></h1>
+  <p>Mini Avaliação Nutricional — triagem (A–F) e avaliação global (G–R), 18 itens, 30 pontos</p>
+  <span class="badge">Uso profissional · exige medidas antropométricas</span>
+</div></header>
+
+<main class="wrap">
+  <div class="legal">Ferramenta de apoio ao raciocínio clínico. Não substitui a avaliação presencial. Itens não respondidos deixam a pontuação marcada como incompleta.</div>
+
+  <section class="card">
+    <h2>Identificação</h2>
+    <div class="grid">
+      <label class="f">Nome do paciente<input type="text" id="nome" autocomplete="off"></label>
+      <label class="f">Data de preenchimento<input type="date" id="data"></label>
+      <label class="f">Preenchido por
+        <select id="por"><option>Profissional de saúde</option><option>Paciente</option><option>Cuidador</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Medidas</h2>
+    <p class="sub">Use vírgula ou ponto. Deixe em branco o que não foi medido. Braço: lado não dominante, ponto médio. Panturrilha: maior perímetro, com o paciente sentado ou deitado.</p>
+    <div class="grid">
+      <label class="f">Peso (kg)<input inputmode="decimal" id="peso" placeholder="ex.: 68,5"></label>
+      <label class="f">Altura (cm)<input inputmode="decimal" id="alt" placeholder="ex.: 162"></label>
+      <label class="f">Circunferência do braço (cm)<input inputmode="decimal" id="cb" placeholder="ex.: 26"></label>
+      <label class="f">Circunferência da panturrilha (cm)<input inputmode="decimal" id="cp" placeholder="ex.: 33"></label>
+    </div>
+    <div class="calc" id="imc"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec"><h2>Triagem</h2><span class="pt" id="ptT">0 / 14</span></div>
+    <div id="triagem"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec"><h2>Avaliação global</h2><span class="pt" id="ptA">0 / 16</span></div>
+    <p class="sub">Se a triagem for 12 ou mais, o estado é considerado normal e continuar é opcional.</p>
+    <div id="global"></div>
+  </section>
+
+  <section class="card res" id="resultado">
+    <h2>Resultado</h2>
+    <div id="res"></div>
+    <div class="btns">
+      <button id="bPdf">Baixar PDF</button>
+      <button id="bCopy" class="sec2">Copiar resultado</button>
+      <button id="bWa" class="wa">Enviar por WhatsApp</button>
+      <button id="bClr" class="sec2">Limpar</button>
+    </div>
+    <p class="priv">Envie por WhatsApp somente se for paciente do Dr. Fausto e com os campos de identificação em branco. O PDF e o texto copiado ficam apenas no seu aparelho.</p>
+  </section>
+
+  <section class="card ref">
+    <b>Fonte.</b> MNA® (Mini Nutritional Assessment), Guigoz, Vellas e Garry. Vellas B et al. Nutrition 1999;15(2):116-22. Guigoz Y. J Nutr Health Aging 2006;10:466-87. MNA® é marca registrada da Société des Produits Nestlé S.A.; © Société des Produits Nestlé S.A. 1994, Revisão 2009. Mais informações: www.mna-elderly.com.
+  </section>
+</main>
+
+<div class="bar"><div class="in"><span>Triagem <b id="bT">0</b>/14</span><span>Global <b id="bA">0</b>/16</span><span>Total <b id="bTot">—</b>/30</span></div></div>
+
+<footer><div class="wrap">Dr. Fausto Azambuja Machado · CRM-MG 39.242 · RQE Geriatria 15.603 · RQE Clínica Médica 15.602</div></footer>
+
+<script>
+const BACK_URL = "/#medico";
+const WHATSAPP = "553125140626";
+document.getElementById("back").href = BACK_URL;
+
+/* ===== Itens ===== */
+const TRIAGEM = [
+ {id:"A",curto:"Ingesta alimentar (3 meses)",t:"Nos últimos 3 meses houve diminuição da ingesta alimentar por perda de apetite, problemas digestivos ou dificuldade para mastigar ou deglutir?",
+  o:[[0,"Diminuição severa da ingesta"],[1,"Diminuição moderada da ingesta"],[2,"Sem diminuição da ingesta"]]},
+ {id:"B",curto:"Perda de peso (3 meses)",t:"Perda de peso nos últimos 3 meses",
+  o:[[0,"Superior a 3 kg"],[1,"Não sabe informar"],[2,"Entre 1 e 3 kg"],[3,"Sem perda de peso"]]},
+ {id:"C",curto:"Mobilidade",t:"Mobilidade",
+  o:[[0,"Restrito ao leito ou à cadeira de rodas"],[1,"Deambula, mas não é capaz de sair de casa"],[2,"Normal"]]},
+ {id:"D",curto:"Estresse psicológico/doença aguda (3 meses)",t:"Passou por algum estresse psicológico ou doença aguda nos últimos 3 meses?",
+  o:[[0,"Sim"],[2,"Não"]]},
+ {id:"E",curto:"Problemas neuropsicológicos",t:"Problemas neuropsicológicos",
+  o:[[0,"Demência ou depressão graves"],[1,"Demência leve"],[2,"Sem problemas psicológicos"]]},
+ {id:"F",curto:"IMC / circunferência da panturrilha",t:"Índice de massa corporal (IMC = peso em kg / altura em m²)",auto:"F"}
+];
+const GLOBAL = [
+ {id:"G",curto:"Vive em casa própria",t:"O paciente vive em sua própria casa (não em instituição geriátrica ou hospital)?",o:[[1,"Sim"],[0,"Não"]]},
+ {id:"H",curto:"Mais de 3 medicamentos/dia",t:"Utiliza mais de 3 medicamentos diferentes por dia?",o:[[0,"Sim"],[1,"Não"]]},
+ {id:"I",curto:"Lesões de pele ou escaras",t:"Lesões de pele ou escaras?",o:[[0,"Sim"],[1,"Não"]]},
+ {id:"J",curto:"Refeições por dia",t:"Quantas refeições faz por dia?",o:[[0,"Uma refeição"],[1,"Duas refeições"],[2,"Três refeições"]]},
+ {id:"K",curto:"Consumo de proteínas",t:"Consumo de proteínas",kq:true,
+  h:"Marque cada item. 0 ou 1 resposta “sim” = 0,0 · 2 respostas = 0,5 · 3 respostas = 1,0",
+  sub:["Pelo menos uma porção diária de leite ou derivados (leite, queijo, iogurte)","Duas ou mais porções semanais de leguminosas ou ovos","Carne, peixe ou aves todos os dias"]},
+ {id:"L",curto:"Frutas/vegetais (2 ou mais porções/dia)",t:"Consome 2 ou mais porções diárias de frutas ou vegetais?",o:[[0,"Não"],[1,"Sim"]]},
+ {id:"M",curto:"Líquidos (copos/dia)",t:"Quantos copos de líquido (água, suco, café, chá, leite) consome por dia?",o:[[0,"Menos de 3 copos"],[0.5,"De 3 a 5 copos"],[1,"Mais de 5 copos"]]},
+ {id:"N",curto:"Modo de se alimentar",t:"Modo de se alimentar",o:[[0,"Incapaz de se alimentar sozinho"],[1,"Alimenta-se sozinho, porém com dificuldade"],[2,"Alimenta-se sozinho sem dificuldade"]]},
+ {id:"O",curto:"Autopercepção nutricional",t:"O paciente acredita ter algum problema nutricional?",o:[[0,"Acredita estar desnutrido"],[1,"Não sabe dizer"],[2,"Acredita não ter problema nutricional"]]},
+ {id:"P",curto:"Autopercepção de saúde",t:"Em comparação com outras pessoas da mesma idade, como o paciente considera sua própria saúde?",o:[[0,"Pior"],[0.5,"Não sabe"],[1,"Igual"],[2,"Melhor"]]},
+ {id:"Q",curto:"Circunferência do braço",t:"Circunferência do braço (CB, em cm)",auto:"Q"},
+ {id:"R",curto:"Circunferência da panturrilha",t:"Circunferência da panturrilha (CP, em cm)",auto:"R"}
+];
+const TODOS = TRIAGEM.concat(GLOBAL);
+
+/* ===== CÁLCULO (função pura) ===== */
+function num(v){ if(v===undefined||v===null||String(v).trim()==="") return null; const n=parseFloat(String(v).replace(",",".")); return isFinite(n)&&n>0?n:null; }
+function calcular(st){
+  // st: {radios:{A:idx..}, k:[bool|null x3], peso, alt, cb, cp}
+  const pt={}; const resp={};
+  const imc = (num(st.peso)&&num(st.alt)) ? num(st.peso)/Math.pow(num(st.alt)/100,2) : null;
+  const cb=num(st.cb), cp=num(st.cp);
+  TODOS.forEach(it=>{
+    if(it.auto==="F"){
+      if(imc!==null){ pt.F = imc<19?0 : imc<21?1 : imc<23?2 : 3; resp.F="IMC "+imc.toFixed(1).replace(".",",")+" kg/m²"; }
+      else if(cp!==null){ pt.F = cp<31?0:3; resp.F="Sem IMC; CP "+String(cp).replace(".",",")+" cm"; }
+    } else if(it.auto==="Q"){
+      if(cb!==null){ pt.Q = cb<21?0 : cb<=22?0.5 : 1; resp.Q=String(cb).replace(".",",")+" cm"; }
+    } else if(it.auto==="R"){
+      if(cp!==null){ pt.R = cp<31?0:1; resp.R=String(cp).replace(".",",")+" cm"; }
+    } else if(it.kq){
+      const k=st.k||[]; if(k.length===3 && k.every(x=>x===true||x===false)){ const n=k.filter(Boolean).length; pt.K = n>=3?1 : n===2?0.5 : 0; resp.K=n+" de 3 respostas \"sim\""; }
+    } else if(st.radios && st.radios[it.id]!==undefined){
+      const op=it.o[st.radios[it.id]]; pt[it.id]=op[0]; resp[it.id]=op[1];
+    }
+  });
+  const soma=(arr)=>arr.reduce((s,it)=>s+(pt[it.id]!==undefined?pt[it.id]:0),0);
+  const resT=TRIAGEM.filter(i=>pt[i.id]!==undefined).length, resA=GLOBAL.filter(i=>pt[i.id]!==undefined).length;
+  const T=soma(TRIAGEM), A=soma(GLOBAL);
+  const trCompleta = resT===TRIAGEM.length, glCompleta = resA===GLOBAL.length;
+  let triagemClasse=null; if(trCompleta) triagemClasse = T>=12?"normal" : T>=8?"risco":"desnutrido";
+  const soTriagem = trCompleta && T>=12 && !glCompleta;
+  let totalClasse=null; if(trCompleta&&glCompleta){ const tot=T+A; totalClasse = tot>=24?"normal" : tot>=17?"risco":"desnutrido"; }
+  const faltam = TODOS.filter(i=>pt[i.id]===undefined).map(i=>i.id);
+  return {pt,resp,T,A,total:T+A,trCompleta,glCompleta,triagemClasse,totalClasse,soTriagem,faltam,imc,nResp:resT+resA};
+}
+const CLS={normal:["Estado nutricional normal","ok"],risco:["Sob risco de desnutrição","warn"],desnutrido:["Desnutrido","bad"]};
+/* ===== FIM CÁLCULO ===== */
+
+/* ===== UI ===== */
+const $=s=>document.querySelector(s);
+const fmt=n=>String(n).replace(".",",");
+const radios={}; const kst=[null,null,null];
+
+function renderItem(it){
+  let h=`<div class="q"><div class="qt"><span class="l">${it.id}</span>${it.t}</div>`;
+  if(it.h) h+=`<div class="qh">${it.h}</div>`;
+  if(it.o){
+    h+=`<div class="opts">`+it.o.map((o,i)=>`<label class="opt" data-q="${it.id}"><input type="radio" name="q${it.id}" value="${i}"><span>${o[1]}</span><span class="p">${fmt(o[0].toFixed(1).replace(".0",""))} pt</span></label>`).join("")+`</div>`;
+  } else if(it.kq){
+    h+=`<div class="opts">`+it.sub.map((s,i)=>`<div class="opt" style="cursor:default"><span style="flex:1">${s}</span><label style="display:flex;gap:4px;align-items:center;cursor:pointer"><input type="radio" name="k${i}" value="1"> Sim</label><label style="display:flex;gap:4px;align-items:center;cursor:pointer;margin-left:10px"><input type="radio" name="k${i}" value="0"> Não</label></div>`).join("")+`</div>`;
+  }
+  h+=`<div class="auto" id="auto${it.id}" style="display:${it.auto?'flex':'none'}"></div></div>`;
+  return h;
+}
+$("#triagem").innerHTML=TRIAGEM.map(renderItem).join("");
+$("#global").innerHTML=GLOBAL.map(renderItem).join("");
+$("#data").value=new Date().toISOString().slice(0,10);
+
+function estado(){
+  document.querySelectorAll('input[type=radio][name^="q"]').forEach(r=>{ if(r.checked) radios[r.name.slice(1)]=parseInt(r.value); });
+  for(let i=0;i<3;i++){ const c=document.querySelector(`input[name=k${i}]:checked`); kst[i]= c? c.value==="1" : null; }
+  return {radios,k:kst.slice(),peso:$("#peso").value,alt:$("#alt").value,cb:$("#cb").value,cp:$("#cp").value};
+}
+function atualizar(){
+  const r=calcular(estado());
+  document.querySelectorAll(".opt[data-q]").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
+  // auto F, Q, R
+  const autoTxt=(id,msg,p)=>{ const el=$("#auto"+id); el.innerHTML=msg?`<span>${msg}</span><b>${fmt(p)} pt</b>`:`<span style="color:var(--mut)">Preencha as medidas acima</span><b>—</b>`; };
+  autoTxt("F", r.resp.F, r.pt.F); autoTxt("Q", r.resp.Q, r.pt.Q); autoTxt("R", r.resp.R, r.pt.R);
+  $("#imc").textContent = r.imc!==null ? "IMC calculado: "+r.imc.toFixed(1).replace(".",",")+" kg/m²" : "";
+  $("#ptT").textContent=fmt(r.T)+" / 14"; $("#ptA").textContent=fmt(r.A)+" / 16";
+  $("#bT").textContent=fmt(r.T); $("#bA").textContent=fmt(r.A);
+  const totalOk = r.totalClasse!==null;
+  $("#bTot").textContent = totalOk? fmt(r.total) : (r.soTriagem? "—":fmt(r.total)+"*");
+  // resultado
+  let html="";
+  if(r.totalClasse){ const c=CLS[r.totalClasse]; html+=`<div class="big">${fmt(r.total)} / 30</div><span class="cls ${c[1]}">${c[0]}</span><ul><li>Triagem: ${fmt(r.T)} / 14 · Avaliação global: ${fmt(r.A)} / 16</li><li>Referência: 24 a 30 normal · 17 a 23,5 sob risco · menos de 17 desnutrido</li></ul>`; }
+  else if(r.soTriagem){ html+=`<div class="big">Triagem: ${fmt(r.T)} / 14</div><span class="cls ok">${CLS.normal[0]}</span><ul><li>Triagem de 12 ou mais: não é necessário continuar a avaliação global.</li></ul>`; }
+  else if(r.trCompleta){ const c=CLS[r.triagemClasse]; html+=`<div class="big">Triagem: ${fmt(r.T)} / 14</div><span class="cls ${c[1]}">${c[0]} (triagem)</span><ul><li>Triagem de 11 ou menos: complete a avaliação global (G a R) para o escore final.</li></ul>`; }
+  else { html+=`<div class="big">${fmt(r.T+r.A)} pontos</div><span class="cls na">Pontuação parcial</span>`; }
+  if(!r.totalClasse && !r.soTriagem && r.faltam.length){
+    html+=`<div class="incompl">Pontuação incompleta: ${TODOS.length-r.nResp} item(ns) sem resposta (${r.faltam.join(", ")}).</div>`;
+  }
+  $("#res").innerHTML=html;
+  return r;
+}
+document.addEventListener("input",atualizar); document.addEventListener("change",atualizar);
+
+/* ===== Saídas ===== */
+function linhas(){
+  const r=atualizar(); const L=[];
+  L.push("MNA® — Mini Avaliação Nutricional (versão completa)");
+  const nome=$("#nome").value.trim(), d=$("#data").value;
+  if(nome) L.push("Paciente: "+nome);
+  if(d) L.push("Data: "+d.split("-").reverse().join("/"));
+  L.push("Preenchido por: "+$("#por").value);
+  const med=[]; if(num($("#peso").value)) med.push("peso "+$("#peso").value+" kg"); if(num($("#alt").value)) med.push("altura "+$("#alt").value+" cm");
+  if(r.imc!==null) med.push("IMC "+r.imc.toFixed(1).replace(".",",")); if(num($("#cb").value)) med.push("CB "+$("#cb").value+" cm"); if(num($("#cp").value)) med.push("CP "+$("#cp").value+" cm");
+  if(med.length) L.push("Medidas: "+med.join(" | "));
+  L.push("");
+  L.push("TRIAGEM");
+  TRIAGEM.forEach(i=>L.push(`${i.id}. ${i.curto}: ${r.resp[i.id]||"não respondido"}${r.pt[i.id]!==undefined?" ("+fmt(r.pt[i.id])+")":""}`));
+  L.push("Escore de triagem: "+fmt(r.T)+"/14"+(r.trCompleta?"":" (incompleto)"));
+  L.push("");
+  L.push("AVALIAÇÃO GLOBAL");
+  GLOBAL.forEach(i=>L.push(`${i.id}. ${i.curto}: ${r.resp[i.id]||"não respondido"}${r.pt[i.id]!==undefined?" ("+fmt(r.pt[i.id])+")":""}`));
+  L.push("Escore da avaliação global: "+fmt(r.A)+"/16"+(r.glCompleta?"":" (incompleto)"));
+  L.push("");
+  if(r.totalClasse) L.push("TOTAL: "+fmt(r.total)+"/30 — "+CLS[r.totalClasse][0]);
+  else if(r.soTriagem) L.push("RESULTADO: triagem "+fmt(r.T)+"/14 — "+CLS.normal[0]+" (avaliação global não necessária)");
+  else if(r.trCompleta) L.push("RESULTADO: triagem "+fmt(r.T)+"/14 — "+CLS[r.triagemClasse][0]+" (triagem); avaliação global pendente");
+  else L.push("RESULTADO: pontuação parcial ("+fmt(r.T+r.A)+" pontos) — itens sem resposta: "+r.faltam.join(", "));
+  L.push("Referência: 24-30 normal; 17-23,5 sob risco de desnutrição; <17 desnutrido.");
+  L.push("MNA® © Société des Produits Nestlé S.A. — ferramenta de apoio, não substitui avaliação clínica.");
+  return L;
+}
+$("#bCopy").onclick=async()=>{ const t=linhas().join("\n"); try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();} const b=$("#bCopy"); const o=b.textContent; b.textContent="Copiado ✓"; setTimeout(()=>b.textContent=o,1600); };
+$("#bWa").onclick=()=>{ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(linhas().join("\n")),"_blank"); };
+$("#bClr").onclick=()=>{ if(!confirm("Limpar todas as respostas e medidas?")) return; document.querySelectorAll("input[type=radio]").forEach(r=>r.checked=false); ["peso","alt","cb","cp","nome"].forEach(i=>$("#"+i).value=""); Object.keys(radios).forEach(k=>delete radios[k]); atualizar(); window.scrollTo({top:0,behavior:"smooth"}); };
+const seguro=s=>String(s).replace(/≥/g,">=").replace(/≤/g,"<=").replace(/—/g,"-").replace(/–/g,"-").replace(/“|”/g,'"').replace(/✓/g,"").replace(/²/g,"2");
+$("#bPdf").onclick=()=>{
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"}); const r=atualizar();
+  let y=18; const W=210, M=16;
+  const novo=(h)=>{ if(y+h>282){ doc.addPage(); y=18; } };
+  doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.setTextColor(31,59,54); doc.text("MNA - Mini Avaliação Nutricional (versão completa)",M,y); y+=7;
+  doc.setDrawColor(184,145,90); doc.setLineWidth(.6); doc.line(M,y,W-M,y); y+=6;
+  doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(40,40,40);
+  const id=[]; const nome=$("#nome").value.trim(), d=$("#data").value;
+  id.push("Paciente: "+(nome||"-")); id.push("Data: "+(d?d.split("-").reverse().join("/"):"-")); id.push("Preenchido por: "+$("#por").value);
+  doc.text(id.join("    "),M,y); y+=6;
+  const med=[]; if(num($("#peso").value)) med.push("peso "+$("#peso").value+" kg"); if(num($("#alt").value)) med.push("altura "+$("#alt").value+" cm"); if(r.imc!==null) med.push("IMC "+r.imc.toFixed(1).replace(".",",")); if(num($("#cb").value)) med.push("CB "+$("#cb").value+" cm"); if(num($("#cp").value)) med.push("CP "+$("#cp").value+" cm");
+  if(med.length){ doc.text("Medidas: "+med.join("  |  "),M,y); y+=7; } else y+=2;
+  const bloco=(tit,arr,sc,max)=>{
+    novo(14); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(31,59,54); doc.text(tit,M,y); doc.text(fmt(sc)+" / "+max,W-M,y,{align:"right"}); y+=2; doc.setDrawColor(221,214,200); doc.line(M,y,W-M,y); y+=5;
+    doc.setFontSize(10);
+    arr.forEach(i=>{
+      const resp=seguro(r.resp[i.id]||"não respondido"); const p=r.pt[i.id]!==undefined?fmt(r.pt[i.id]):"-";
+      const linhasR=doc.splitTextToSize(seguro(resp),88); const linhasQ=doc.splitTextToSize(i.id+". "+seguro(i.curto),78); const h=Math.max(linhasR.length,linhasQ.length)*4.6+1.6;
+      novo(h); doc.setFont("helvetica","bold"); doc.setTextColor(31,59,54); doc.text(linhasQ,M,y);
+      doc.setFont("helvetica","normal"); doc.setTextColor(40,40,40); doc.text(linhasR,M+82,y);
+      doc.setFont("helvetica","bold"); doc.setTextColor(150,115,60); doc.text(p+" pt",W-M,y,{align:"right"}); y+=h;
+    }); y+=3;
+  };
+  bloco("Triagem",TRIAGEM,r.T,14); bloco("Avaliação global",GLOBAL,r.A,16);
+  novo(30); doc.setDrawColor(184,145,90); doc.setLineWidth(.6); doc.line(M,y,W-M,y); y+=7;
+  doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(31,59,54);
+  let rt="";
+  if(r.totalClasse) rt="Total: "+fmt(r.total)+" / 30 - "+CLS[r.totalClasse][0];
+  else if(r.soTriagem) rt="Triagem: "+fmt(r.T)+" / 14 - "+CLS.normal[0]+" (avaliação global não necessária)";
+  else if(r.trCompleta) rt="Triagem: "+fmt(r.T)+" / 14 - "+CLS[r.triagemClasse][0]+" (avaliação global pendente)";
+  else rt="Pontuação parcial: "+fmt(r.T+r.A)+" pontos (incompleta)";
+  doc.text(doc.splitTextToSize(rt,W-2*M),M,y); y+=8*Math.ceil(doc.getTextWidth(rt)/(W-2*M));
+  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(70,70,70);
+  if(r.faltam.length && !r.totalClasse && !r.soTriagem){ doc.text("Itens sem resposta: "+r.faltam.join(", "),M,y); y+=5; }
+  doc.text("Referência: 24 a 30 normal | 17 a 23,5 sob risco de desnutrição | menos de 17 desnutrido. Triagem: 12-14 normal | 8-11 risco | 0-7 desnutrido.",M,y,{maxWidth:W-2*M}); y+=10;
+  doc.setFontSize(8.5); doc.setTextColor(110,110,110);
+  doc.text(doc.splitTextToSize("MNA® (Guigoz, Vellas, Garry). Vellas B et al. Nutrition 1999;15(2):116-22. MNA® é marca registrada da Société des Produits Nestlé S.A. Ferramenta de apoio; não substitui a avaliação clínica. Dr. Fausto Azambuja Machado - CRM-MG 39.242 - RQE Geriatria 15.603 - Cognisa Med.",W-2*M),M,y);
+  doc.save("MNA-completa"+(nome?"-"+nome.replace(/[^\p{L}\p{N}]+/gu,"-"):"")+".pdf");
+};
+atualizar();
+</script>
+</body>
+</html>

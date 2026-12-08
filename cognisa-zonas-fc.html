@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="img/favicon.jpg">
 <title>Zonas de Treinamento | Cognisa</title>
-<meta name="description" content="Zonas de treinamento por frequência cardíaca e VO₂ a partir da idade (Tanaka e Karvonen), com gráfico, parte do Panteão Vital (Cognisa).">
+<meta name="description" content="Zonas de treinamento por frequência cardíaca e VO₂ a partir da idade (Tanaka e Karvonen), com gráfico. Cognisa Med.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zonas de Treinamento — Cognisa">
-<meta property="og:description" content="Zonas de treinamento por frequência cardíaca e VO₂ a partir da idade (Tanaka e Karvonen), com gráfico, parte do Panteão Vital (Cognisa).">
+<meta property="og:description" content="Zonas de treinamento por frequência cardíaca e VO₂ a partir da idade (Tanaka e Karvonen), com gráfico. Cognisa Med.">
 <meta property="og:url" content="https://cognisa.med.br/cognisa-zonas-fc.html">
-<meta property="og:image" content="https://cognisa.med.br/img/selo-panteao.png">
+<meta property="og:image" content="https://cognisa.med.br/img/og-cognisa.jpg">
 <meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -260,7 +260,7 @@
 
   <div class="brand">
     <div class="name">COGNISA</div>
-    <div class="tag">Panteão Vital · Hefesto</div>
+    <div class="tag">Mobilidade e função</div>
   </div>
 
   <header class="hero">
@@ -520,7 +520,7 @@ function buildResultText() {
   const r = current;
   let lines = [];
   lines.push('Zonas de Treinamento — FC e VO₂');
-  lines.push('Cognisa · Panteão Vital · Hefesto');
+  lines.push('Cognisa Med · Mobilidade e função');
   lines.push('');
   lines.push(`Paciente: ${meta.name}`);
   lines.push(`Data: ${meta.date}`);
@@ -569,7 +569,7 @@ function exportPDF() {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   doc.setTextColor(95, 107, 101);
-  doc.text('Cognisa · Panteão Vital · Hefesto', marginX, y);
+  doc.text('Cognisa Med · Mobilidade e função', marginX, y);
   y += 26;
 
   const meta = getMeta();

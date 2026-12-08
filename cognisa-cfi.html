@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="img/favicon.jpg">
 <title>CFI — Cognisa</title>
-<meta name="description" content="Cognitive Function Instrument — mudança cognitiva percebida, aplicação dupla paciente e informante, parte do Panteão Vital (Cognisa).">
+<meta name="description" content="Cognitive Function Instrument — mudança cognitiva percebida, aplicação dupla paciente e informante. Cognisa Med.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CFI — Cognisa">
-<meta property="og:description" content="Cognitive Function Instrument — mudança cognitiva percebida, aplicação dupla paciente e informante, parte do Panteão Vital (Cognisa).">
+<meta property="og:description" content="Cognitive Function Instrument — mudança cognitiva percebida, aplicação dupla paciente e informante. Cognisa Med.">
 <meta property="og:url" content="https://cognisa.med.br/cognisa-cfi.html">
-<meta property="og:image" content="https://cognisa.med.br/img/selo-panteao.png">
+<meta property="og:image" content="https://cognisa.med.br/img/og-cognisa.jpg">
 <meta property="og:locale" content="pt_BR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
 <body>
 
 <header class="top">
-  <div class="eyebrow">Cognisa · Panteão Vital · Atena</div>
+  <div class="eyebrow">Cognisa Med · Cognição e humor</div>
   <h1>CFI — Cognitive Function Instrument</h1>
   <p>14 itens sobre mudanças cognitivas percebidas no último ano — aplicação dupla, paciente e informante, para comparar as duas percepções</p>
 </header>
@@ -282,7 +282,7 @@ function enviarWhatsApp() {
   const ti = computeTotal(answers.informante);
   let lines = [];
   lines.push('CFI — Cognitive Function Instrument');
-  lines.push('Cognisa · Panteão Vital · Atena');
+  lines.push('Cognisa Med · Cognição e humor');
   lines.push('');
   lines.push(`Paciente: ${meta.name}  ·  Data: ${meta.date}  ·  Idade: ${meta.age}  ·  Escolaridade: ${meta.edu}`);
   lines.push('');
@@ -304,7 +304,7 @@ function copyResult() {
   const ti = computeTotal(answers.informante);
   let lines = [];
   lines.push('CFI — Cognitive Function Instrument');
-  lines.push('Cognisa · Panteão Vital · Atena');
+  lines.push('Cognisa Med · Cognição e humor');
   lines.push('');
   lines.push(`Paciente: ${meta.name}  ·  Data: ${meta.date}  ·  Idade: ${meta.age}  ·  Escolaridade: ${meta.edu}`);
   lines.push('');
@@ -352,7 +352,7 @@ function exportPDF() {
   doc.text('CFI — Cognitive Function Instrument', marginL, 13);
   doc.setFont('helvetica','normal');
   doc.setFontSize(10);
-  doc.text('Cognisa · Panteão Vital · Atena', marginL, 20);
+  doc.text('Cognisa Med · Cognição e humor', marginL, 20);
   y = 36;
 
   const meta = getMeta();
